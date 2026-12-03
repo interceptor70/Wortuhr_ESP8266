@@ -219,6 +219,7 @@ WiFiUDP ddpUdp;
 uint8_t ddpBuffer[NUMPIXELS * 3] = {};
 unsigned long lastDdpPacket = 0;
 boolean ddpActive = false;
+uint16_t ddpListenerPort = 0;
 #endif
 
 // RTC
@@ -655,11 +656,6 @@ void setup()
 #else
     syslog.log(LOG_INFO, ";#;dateTime;roomTemperature;roomHumidity;ldrValue;errorCounterNTP;errorCounterBME;freeHeapSize;upTime");
 #endif
-#endif
-#ifdef DDP_ENABLED
-    Serial.print(F("Starting DDP listener on port "));
-    Serial.println(DDP_PORT);
-    ddpUdp.begin(DDP_PORT);
 #endif
     if ( b_showip )
     {
@@ -3998,7 +3994,31 @@ void showDdpFrame()
 
 void handleDdp()
 {
-  if (!WiFi.isConnected()) return;
+  if (!settings.mySettings.networkDmxEnabled || !WiFi.isConnected())
+  {
+    if (ddpListenerPort != 0)
+    {
+      ddpUdp.stop();
+      ddpListenerPort = 0;
+    }
+    if (ddpActive)
+    {
+      ddpActive = false;
+      setMode(MODE_TIME);
+    }
+    return;
+  }
+
+  if (ddpListenerPort != settings.mySettings.networkDmxPort)
+  {
+    ddpUdp.stop();
+    ddpListenerPort = 0;
+    if (!ddpUdp.begin(settings.mySettings.networkDmxPort)) return;
+    ddpListenerPort = settings.mySettings.networkDmxPort;
+#ifdef DEBUG
+    Serial.printf("Starting DDP listener on port %u\n", ddpListenerPort);
+#endif
+  }
 
   uint8_t packetCount = 0;
   int packetSize;
@@ -6955,6 +6975,22 @@ void handleButtonSettings()
                "</datalist>"
                "</td></tr>\n");
   // ------------------------------------------------------------------------
+  message += F("<tr><td>" LANG_NETWORK_DMX ":</td><td>"
+               "<input type=\"checkbox\" id=\"ndmx\" name=\"ndmx\" value=\"1\"");
+  if (settings.mySettings.networkDmxEnabled) message += F(" checked");
+  message += F("> " LANG_ON
+               "<input type=\"checkbox\" id=\"ndmxdummy\" name=\"ndmx\" value=\"0\"");
+  if (!settings.mySettings.networkDmxEnabled) message += F(" checked");
+  message += F(" hidden></td></tr>\n"
+               "<tr><td>" LANG_PROTOCOL ":</td><td>"
+               "<select name=\"ndmxp\">");
+  message += F("<option value=\"0\"");
+  if (settings.mySettings.networkDmxProtocol == 0) message += F(" selected");
+  message += F(">DDP (LEDFx)</option></select></td></tr>\n"
+               "<tr><td>" LANG_PORT ":</td><td><input type=\"number\" name=\"ndmxport\" min=\"1\" max=\"65535\" step=\"1\" value=\"");
+  message += String(settings.mySettings.networkDmxPort);
+  message += F("\"></td></tr>\n");
+  // ------------------------------------------------------------------------
   message += F("<tr><td>"
                LANG_SYSTEMNAME
                ":</td><td>");
@@ -7096,6 +7132,7 @@ webServer.sendContent(message);
   message += F("$(\"#hb\").click(function(){if($(this).prop('checked')) $(\"#hbdummy\").prop('checked', false); else $(\"#hbdummy\").prop('checked', true);});");
 // wsl
   message += F("$(\"#wsl\").click(function(){if($(this).prop('checked')) $(\"#wsldummy\").prop('checked', false); else $(\"#wsldummy\").prop('checked', true);});");      
+  message += F("$(\"#ndmx\").click(function(){if($(this).prop('checked')) $(\"#ndmxdummy\").prop('checked', false); else $(\"#ndmxdummy\").prop('checked', true);});");
 // sgon
   message += F("$(\"#sgon\").click(function(){if($(this).prop('checked')) $(\"#sgondummy\").prop('checked', false); else $(\"#sgondummy\").prop('checked', true);});");
 // sunr
@@ -7373,6 +7410,19 @@ void handleCommitSettings()
     webServer.arg(F("ntphost")).toCharArray(settings.mySettings.ntphost, webServer.arg(F("ntphost")).length() + 1);
     strcpy(ntpServer, settings.mySettings.ntphost);
     aktntptime = true;
+  }
+  // ------------------------------------------------------------------------
+  // Network DMX input
+  settings.mySettings.networkDmxEnabled = webServer.arg("ndmx") == "1";
+  if (webServer.arg("ndmxp") != "")
+  {
+    uint8_t protocol = webServer.arg("ndmxp").toInt();
+    if (protocol == 0) settings.mySettings.networkDmxProtocol = protocol;
+  }
+  if (webServer.arg("ndmxport") != "")
+  {
+    long port = webServer.arg("ndmxport").toInt();
+    if (port >= 1 && port <= 65535) settings.mySettings.networkDmxPort = port;
   }
   // ------------------------------------------------------------------------
   // Systemname

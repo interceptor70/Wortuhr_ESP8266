@@ -70,8 +70,9 @@ void Settings::resetToDefault()
     mySettings.latitude = LATITUDE;
     mySettings.longitude = LONGITUDE;
     mySettings.singlegong = false;
-    mySettings.dummybool = false;
-    mySettings.dummyunit16 = 0;
+    mySettings.networkDmxEnabled = true;
+    mySettings.networkDmxPort = DDP_PORT;
+    mySettings.networkDmxProtocol = 0;
     saveToEEPROM();
 }
 
@@ -80,7 +81,17 @@ void Settings::loadFromEEPROM()
 {
     EEPROM.begin(sizeof(mySettings)+8);
     EEPROM.get(0, mySettings);
-    if ((mySettings.magicNumber != SETTINGS_MAGIC_NUMBER) || (mySettings.version != SETTINGS_VERSION))
+    if (mySettings.magicNumber != SETTINGS_MAGIC_NUMBER)
+        resetToDefault();
+    else if (mySettings.version == 1)
+    {
+        mySettings.networkDmxEnabled = true;
+        mySettings.networkDmxPort = DDP_PORT;
+        mySettings.networkDmxProtocol = 0;
+        mySettings.version = SETTINGS_VERSION;
+        EEPROM.put(0, mySettings);
+    }
+    else if (mySettings.version != SETTINGS_VERSION)
         resetToDefault();
     EEPROM.end();
 }
