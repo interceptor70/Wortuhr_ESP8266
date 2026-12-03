@@ -53,7 +53,8 @@ typedef enum eMode : uint8_t
   MODE_MAKEANIMATION,  // 23
   MODE_ALARMANIMATION,  // 24
   MODE_GAME,            //25
-  MODE_LAST             //26
+  MODE_DDP,             //26  DDP-Empfang (z.B. LedFx): Uhr wird zum Display
+  MODE_LAST             //27
 } Mode;
 
 // Overload the ControlType++ operator.
@@ -84,8 +85,8 @@ enum eTransition
   TRANSITION_MITTE_LINKSHERUM, //15
   TRANSITION_QUADRATE,      //16
   TRANSITION_KREISE,        //17
-  TRANSITION_MAX,           //18
-  TRANSITION_PH1,           //19
+  TRANSITION_SNAKE,         //18
+  TRANSITION_MAX,           //19
   TRANSITION_ALLE_NACHEINANDER, //20
   TRANSITION_RANDOM         //21
 };

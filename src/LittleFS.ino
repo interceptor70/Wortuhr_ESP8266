@@ -259,7 +259,7 @@ const String formatBytes(size_t const& bytes) {                                 
 // #####################################################################################################################
 // FS Webseite
 // Teil 1
-const char fshtml1[] PROGMEM =  R"=====(
+const char fshtml1[] PROGMEM =  R"###(
     document.addEventListener('DOMContentLoaded', () => {
     list(JSON.parse(localStorage.getItem('sortBy')));
     btn.addEventListener('click', () => {
@@ -317,10 +317,10 @@ const char fshtml1[] PROGMEM =  R"=====(
 </script>
 </head>
 <body>
-)=====";
+)###";
 
 // Teil 2
-const char fshtml2[] PROGMEM =  R"=====(
+const char fshtml2[] PROGMEM =  R"###(
   <form method="post" enctype="multipart/form-data">
     <input id="fs" type="file" name="up[]" multiple>
     <button id="up" disabled>Upload</button>
@@ -336,153 +336,150 @@ const char fshtml2[] PROGMEM =  R"=====(
   </script>
   
   <form id="no" class="no" method="POST">
-)=====";
+)###";
 
 //################################################################
 // FS Webseite CSS
 // Teil 1
 
-const char fsstyle1[] PROGMEM =  R"=====(
-body {
-  font-family: sans-serif;
-  background-color: #aaaaaa;
-  display: flex;
-  max-width : 500px;
-  flex-flow: column;
-  align-items: center;
-}
-h1,h2 {
-  color: #e1e1e1;
-  text-shadow: 2px 2px 2px black;
-}
-li {
-  background-color: #feb1e2;
-  list-style-type: none;
-  margin-bottom: 10px;
-  padding: 2px 5px 1px 0;
-  box-shadow: 5px 5px 5px rgba(0,0,0,0.7);
-}
-li a:first-child, li b {
-  background-color: #8f05a5;
-  font-weight: bold;
-  color: white;
-  text-decoration:none;
-  padding: 2px 5px;
-  text-shadow: 2px 2px 1px black;
-  cursor:pointer;
-}
-li strong {
-  color: red;
-}
-input {
-  height:35px;
-  font-size:14px;
-}
-label + a {
-  text-decoration: none;
-}
-h1 + main {
-  display: flex;
-}  
-aside {
-  display: flex;
-  flex-direction: column;
-  padding: 0.2em;
-}
-#left {
-  align-items:flex-end;
-  text-shadow: 0.5px 0.5px 1px #757474;
-}
-.note {
-  background-color: #fecdee;
-  padding: 0.5em;
-  margin-top: 1em;
-  text-align: center;
-  max-width: 320px;
-  border-radius: 0.5em;
-}
-[type=submit] {
-  height:40px; 
-  font-size: 14px;
-}
-.buttons {
-  background-color: #353746;
-  text-align:center;
-  line-height: 22px;
-  color:#FFFFFF;
-  width:200px;
-  height: 32px;
-  padding:1px;
-  border:2px solid #FFFFFF;
-  font-size:14px;
-  border-radius:15px;
-  cursor: pointer;
-}
-form [title] {
-  background-color: #353746;
-  font-size: 14px;
-  width: 150px;
-}
-)=====";
+const char fsstyle1[] PROGMEM =
+"body {\n"
+"  font-family: sans-serif;\n"
+"  background-color: #aaaaaa;\n"
+"  display: flex;\n"
+"  max-width : 500px;\n"
+"  flex-flow: column;\n"
+"  align-items: center;\n"
+"}\n"
+"h1,h2 {\n"
+"  color: #e1e1e1;\n"
+"  text-shadow: 2px 2px 2px black;\n"
+"}\n"
+"li {\n"
+"  background-color: #feb1e2;\n"
+"  list-style-type: none;\n"
+"  margin-bottom: 10px;\n"
+"  padding: 2px 5px 1px 0;\n"
+"  box-shadow: 5px 5px 5px rgba(0,0,0,0.7);\n"
+"}\n"
+"li a:first-child, li b {\n"
+"  background-color: #8f05a5;\n"
+"  font-weight: bold;\n"
+"  color: white;\n"
+"  text-decoration:none;\n"
+"  padding: 2px 5px;\n"
+"  text-shadow: 2px 2px 1px black;\n"
+"  cursor:pointer;\n"
+"}\n"
+"li strong {\n"
+"  color: red;\n"
+"}\n"
+"input {\n"
+"  height:35px;\n"
+"  font-size:14px;\n"
+"}\n"
+"label + a {\n"
+"  text-decoration: none;\n"
+"}\n"
+"h1 + main {\n"
+"  display: flex;\n"
+"}\n"
+"aside {\n"
+"  display: flex;\n"
+"  flex-direction: column;\n"
+"  padding: 0.2em;\n"
+"}\n"
+"#left {\n"
+"  align-items:flex-end;\n"
+"  text-shadow: 0.5px 0.5px 1px #757474;\n"
+"}\n"
+".note {\n"
+"  background-color: #fecdee;\n"
+"  padding: 0.5em;\n"
+"  margin-top: 1em;\n"
+"  text-align: center;\n"
+"  max-width: 320px;\n"
+"  border-radius: 0.5em;\n"
+"}\n"
+"[type=submit] {\n"
+"  height:40px; \n"
+"  font-size: 14px;\n"
+"}\n"
+".buttons {\n"
+"  background-color: #353746;\n"
+"  text-align:center;\n"
+"  line-height: 22px;\n"
+"  color:#FFFFFF;\n"
+"  width:200px;\n"
+"  height: 32px;\n"
+"  padding:1px;\n"
+"  border:2px solid #FFFFFF;\n"
+"  font-size:14px;\n"
+"  border-radius:15px;\n"
+"  cursor: pointer;\n"
+"}\n"
+"form [title] {\n"
+"  background-color: #353746;\n"
+"  font-size: 14px;\n"
+"  width: 150px;\n"
+"}\n";
 
  // Teil 2
-const char fsstyle2[] PROGMEM =  R"=====(
-nav {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-}
-#left {
-  align-items:flex-end;
-  text-shadow: 0.5px 0.5px 1px #757474;
-}
-#cr {
-  font-weight: bold;
-  cursor:pointer;
-  font-size: 1.5em;
-}
-#up {
-  width: auto; 
-}
-.note {
-  background-color: #fecdee;
-  padding: 0.5em;
-  margin-top: 1em;
-  text-align: center;
-  max-width: 320px;
-  border-radius: 0.5em;
-}
-.no {
-  display: none;
-}
-
-[value*=Format] {
-  margin-top: 1em;
-  box-shadow: 5px 5px 5px rgba(0,0,0,0.7);
-}
-[name="group"] {
-  display: none;
-}
-[name="group"] + label {
-  font-size: 1.5em;
-  margin-right: 5px;
-}
-[name="group"] + label::before {
-  content: "\002610";
-} 
-[name="group"]:checked + label::before {
-  content: '\002611\0027A5';
-}
-.sanduhrcontainer {
-  position: absolute;
-    top: 130px;
-    left: 180px;
-}
-.sanduhr {
-    position: absolute;
-      margin: 0px auto;   
-}
-)=====";
+const char fsstyle2[] PROGMEM =
+"nav {\n"
+"  display: flex;\n"
+"  align-items: baseline;\n"
+"  justify-content: space-between;\n"
+"}\n"
+"#left {\n"
+"  align-items:flex-end;\n"
+"  text-shadow: 0.5px 0.5px 1px #757474;\n"
+"}\n"
+"#cr {\n"
+"  font-weight: bold;\n"
+"  cursor:pointer;\n"
+"  font-size: 1.5em;\n"
+"}\n"
+"#up {\n"
+"  width: auto; \n"
+"}\n"
+".note {\n"
+"  background-color: #fecdee;\n"
+"  padding: 0.5em;\n"
+"  margin-top: 1em;\n"
+"  text-align: center;\n"
+"  max-width: 320px;\n"
+"  border-radius: 0.5em;\n"
+"}\n"
+".no {\n"
+"  display: none;\n"
+"}\n"
+"[value*=Format] {\n"
+"  margin-top: 1em;\n"
+"  box-shadow: 5px 5px 5px rgba(0,0,0,0.7);\n"
+"}\n"
+"[name=\"group\"] {\n"
+"  display: none;\n"
+"}\n"
+"[name=\"group\"] + label {\n"
+"  font-size: 1.5em;\n"
+"  margin-right: 5px;\n"
+"}\n"
+"[name=\"group\"] + label::before {\n"
+"  content: \"\\002610\";\n"
+"}\n"
+"[name=\"group\"]:checked + label::before {\n"
+"  content: '\\002611\\0027A5';\n"
+"}\n"
+".sanduhrcontainer {\n"
+"  position: absolute;\n"
+"    top: 130px;\n"
+"    left: 180px;\n"
+"}\n"
+".sanduhr {\n"
+"    position: absolute;\n"
+"      margin: 0px auto;   \n"
+"}\n";
 // #####################################################################################################################
 
 void handleFSExplorer() {

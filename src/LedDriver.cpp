@@ -119,7 +119,7 @@ void LedDriver::clear()
 
 void LedDriver::show()
 {
-  if ( mode != MODE_BLANK && (( mode == MODE_TIME && settings.mySettings.enable_bg_color == 1) || settings.mySettings.enable_bg_color == 2 ))
+  if ( mode != MODE_BLANK && mode != MODE_DDP && (( mode == MODE_TIME && settings.mySettings.enable_bg_color == 1) || settings.mySettings.enable_bg_color == 2 ))
   {
     uint8_t red   = brightness * 0.0039 * (settings.mySettings.bg_color>> 16 & 0xFF);
     uint8_t green = brightness * 0.0039 * (settings.mySettings.bg_color>> 8 & 0xFF);

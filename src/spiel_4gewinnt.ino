@@ -162,7 +162,7 @@ void runViergewinnt()
 }
 
 
-int ScoreBoard(int8_t scores[][VG_WIDTH])
+int ScoreBoard(int8_t scores[][9])
 {
     int counters[9] = {0,0,0,0,0,0,0,0,0};
     int x,y;
@@ -216,7 +216,7 @@ int ScoreBoard(int8_t scores[][VG_WIDTH])
 }
 
 
-int8_t dropDisk(int8_t board[][VG_WIDTH], int8_t column, int8_t spieler)
+int8_t dropDisk(int8_t board[][9], int8_t column, int8_t spieler)
 {
     int8_t y;
     for (y=VG_HEIGHT-1; y>=0; y--)
@@ -227,7 +227,7 @@ int8_t dropDisk(int8_t board[][VG_WIDTH], int8_t column, int8_t spieler)
     return -1;
 }
 
-void abMinimax(int maximizeOrMinimize, int8_t spieler, uint8_t depth, int8_t board[][VG_WIDTH], int8_t* move, int* score )
+void abMinimax(int maximizeOrMinimize, int8_t spieler, uint8_t depth, int8_t board[][9], int8_t* move, int* score )
 {
     int bestScore=maximizeOrMinimize?-10000000:10000000;
     int8_t bestMove=-1, column;

@@ -25,6 +25,12 @@
 #define FEED_SPEED 120                         //* wie schnell die Buchstaben über die Uhr huschen
 #define TRANSITION_SPEED 90                    //* wie schnell die Transitions laufen
 
+// DDP-Empfang (z.B. LedFx): Die Uhr wird bei eingehenden DDP-Daten automatisch
+// zum Display und schaltet nach einem Timeout ohne Daten wieder zur Uhrzeit zurück.
+#define DDP_ENABLED                              // Zum Abschalten des DDP-Empfangs auskommentieren
+#define DDP_PORT 4048                            //* Standard DDP Port (LedFx, WLED, xLights)
+#define DDP_TIMEOUT 3000                         //* nach so vielen ms ohne Daten zurück zur Uhrzeit
+
 #define MAXEVENTS  40                          //* wie viele Events maximal angelegt werden können                           
 #define EVENT_TIME 1800                        //* Das ist die default Event Intervall. Der eigentliche Intervall wird am Event definiert
 

@@ -170,6 +170,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "center left"
 #define LANG_TRANSITION_16 "squares"
 #define LANG_TRANSITION_17 "circles"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "one after another"
 
@@ -416,6 +417,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "Mitte linksherum"
 #define LANG_TRANSITION_16 "Quadrate"
 #define LANG_TRANSITION_17 "Kreise"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "nacheinander"
 
@@ -583,7 +585,7 @@ const char sWeekday[][2] PROGMEM =
 #define AUDIO_WEBNAME6  "Chile"                // 6 kirche
 #define AUDIO_WEBNAME7  "Westminster 1"         // 7 westminster 1
 #define AUDIO_WEBNAME8  "Westminster 2"         // 8 westminster 2
-#define AUDIO_WEBNAME9  "Regulator"              // 9 alte Uhr
+#define AUDIO_WEBNAME9  "Regulator"             // 9 alte Uhr
 #define AUDIO_WEBNAME10 "Ding"                  // 10 Ding
 #define AUDIO_WEBNAME11 "Hond ond Chatz"         // 11 Hund und Katz
 #define AUDIO_WEBNAME12 "Tod"                   // 12 Tod
@@ -662,13 +664,14 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "Mitte linksherum"
 #define LANG_TRANSITION_16 "Quadrate"
 #define LANG_TRANSITION_17 "Kreise"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "nacheinander"
 
 #define LANG_NIGHT_OFF "Nachts aus ab"
 #define LANG_DAY_ON "Tags an ab"
 
-#define LANG_SHOWITIS "Zeige \"es ist\" und \"gsi\""
+#define LANG_SHOWITIS "Zeige \"es ist\""
 #define LANG_SETDATETIME "Setze Datum/Zeit"
 #define LANG_TIMEHOST "Zeitserver"
 #define LANG_SYSTEMNAME "Systemname"
@@ -908,6 +911,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "Metti linksome"
 #define LANG_TRANSITION_16 "Quadrate"
 #define LANG_TRANSITION_17 "Chreis"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "nachenand"
 
@@ -1155,6 +1159,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "centro izquierda"
 #define LANG_TRANSITION_16 "cuadrícula"
 #define LANG_TRANSITION_17 "círculos"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "sucesivamente"
 
@@ -1401,6 +1406,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_15 "centre gauche"
 #define LANG_TRANSITION_16 "carrés"
 #define LANG_TRANSITION_17 "cercles"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "successivement"
 
@@ -1640,28 +1646,29 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_08 "al Medio"
 #define LANG_TRANSITION_09 "blando"
 #define LANG_TRANSITION_10 "matrice"
-#define LANG_TRANSITION_11 "spirale a sinistra"
-#define LANG_TRANSITION_12 "spirale a destra"
+#define LANG_TRANSITION_11 "spiraale a sinistra"
+#define LANG_TRANSITION_12 "spiraale a destra"
 #define LANG_TRANSITION_13 "linea per linea"
 #define LANG_TRANSITION_14 "arcobaleno"
 #define LANG_TRANSITION_15 "centro sinistra"
 #define LANG_TRANSITION_16 "piazze"
 #define LANG_TRANSITION_17 "cerchi"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "successivamente"
 
 #define LANG_NIGHT_OFF "spento di notte"
 #define LANG_DAY_ON "tag on off"
 
-#define LANG_SHOWITIS "Mostra \"sono le\""
+#define LANG_SHOWITIS "Mostra \"Sono le\""
 #define LANG_SETDATETIME "Imposta data/ora"
 #define LANG_TIMEHOST "server del tempo"
 #define LANG_SYSTEMNAME "nome del sistema"
 
 #define LANG_LOCATION "Posizione"
 #define LANG_ALTITUDE "posizione di altezza"
-#define LANG_LATITUDE "altitudine"
-#define LANG_LONGITUDE "lunghezza"
+#define LANG_LATITUDE "Latitude"
+#define LANG_LONGITUDE "Longitude"
 
 #define LANG_RESET_HIGHSCORE "Reimposta i punteggi più alti"
 
@@ -1851,7 +1858,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_COLOUR_13 "Cyaan"
 #define LANG_COLOUR_14 "Cyaan 75%"
 #define LANG_COLOUR_15 "Cyaan 50%"
-#define LANG_COLOUR_16 "Iets blauw"
+#define LANG_COLOUR_16 "slightly blue"
 #define LANG_COLOUR_17 "Blauw"
 #define LANG_COLOUR_18 "Blauw 75%"
 #define LANG_COLOUR_19 "Blauw 50%"
@@ -1862,7 +1869,7 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_COLOUR_23 "Magenta 50%"
 #define LANG_COLOUR_24 "Roze"
 
-#define LANG_MINUTE_COLOUR "minuten LED-kleur"
+#define LANG_MINUTE_COLOUR "minutes LED-kleur"
 #define LANG_COLOUR_CHANGE "kleur verandering"
 #define LANG_MINUTE_COLOUR_CHANGE "Minuut kleurverandering"
 #define LANG_LIKEMAIN "zoals hoofdkleur"
@@ -1892,12 +1899,13 @@ const char sWeekday[][2] PROGMEM =
 #define LANG_TRANSITION_14 "regenboog"
 #define LANG_TRANSITION_15 "centrum links"
 #define LANG_TRANSITION_16 "vierkanten"
-#define LANG_TRANSITION_17 "cirkels"
+#define LANG_TRANSITION_17 "Kreise"
+#define LANG_TRANSITION_18 "snake"
 
 #define LANG_ONE_AFTER_ANOTHER "achtereenvolgens"
 
 #define LANG_NIGHT_OFF "'s nachts vrij"
-#define LANG_DAY_ON "labels aan uit"
+#define LANG_DAY_ON "balises aan uit"
 
 #define LANG_SHOWITIS "Toon \"Het is\""
 #define LANG_SETDATETIME "Datum/tijd instellen"

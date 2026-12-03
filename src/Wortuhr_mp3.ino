@@ -213,6 +213,14 @@ WiFiUDP wifiUdp;
 Syslog syslog(wifiUdp, SYSLOGSERVER_SERVER, SYSLOGSERVER_PORT, HOSTNAME, "WORTUHR", LOG_INFO);
 #endif
 
+// DDP-Empfang (z.B. LedFx)
+#ifdef DDP_ENABLED
+WiFiUDP ddpUdp;
+uint8_t ddpBuffer[NUMPIXELS * 3] = {};
+unsigned long lastDdpPacket = 0;
+boolean ddpActive = false;
+#endif
+
 // RTC
 #ifdef RTC_BACKUP
 DS3232RTC RTC;
@@ -648,6 +656,11 @@ void setup()
     syslog.log(LOG_INFO, ";#;dateTime;roomTemperature;roomHumidity;ldrValue;errorCounterNTP;errorCounterBME;freeHeapSize;upTime");
 #endif
 #endif
+#ifdef DDP_ENABLED
+    Serial.print(F("Starting DDP listener on port "));
+    Serial.println(DDP_PORT);
+    ddpUdp.begin(DDP_PORT);
+#endif
     if ( b_showip )
     {
        mode = MODE_IP;
@@ -859,6 +872,11 @@ void loop()
   aktHour = hour();
   aktMinute = minute();
   aktSecond = second();
+
+#ifdef DDP_ENABLED
+  // DDP-Daten (z.B. von LedFx) empfangen und ggf. automatisch auf Display-Modus umschalten
+  handleDdp();
+#endif
 
   // ************************************************************************
   // Run once a day
@@ -2675,6 +2693,8 @@ void loop()
               quadrate(matrixOld, matrix, settings.mySettings.color, brightness);
             else if (akt_transition == TRANSITION_KREISE)
               kreise(matrixOld, matrix, settings.mySettings.color, brightness);
+            else if (akt_transition == TRANSITION_SNAKE)
+              snakeTransition(matrixOld, matrix, settings.mySettings.color, brightness);
             else
             {
               writeScreenBuffer(matrix, settings.mySettings.color, brightness);
@@ -2855,6 +2875,11 @@ void loop()
           setMode(MODE_TIME);
         }
         break;
+#ifdef DDP_ENABLED
+      case MODE_DDP:
+        // LEDs werden direkt in handleDdp() geschrieben, hier nichts rendern
+        break;
+#endif
       default:
         if (runTransitionOnce)
         {
@@ -3777,6 +3802,68 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
 }
 
 
+// Snake-Übergang: serpentinartige Zeilenweise Darstellung.
+void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  transitionInProgress = true;
+  uint16_t visited[10] = {};
+  const uint16_t mask = 0b1111111111100000;
+
+  for (uint8_t y = 0; y <= 9; y++)
+  {
+    if ((y & 1) == 0)
+    {
+      for (int8_t x = 0; x <= 10; x++)
+      {
+        visited[y] |= (uint16_t)(1 << (15 - x)) & mask;
+        ledDriver.clear();
+        for (uint8_t dy = 0; dy <= 9; dy++)
+        {
+          for (uint8_t dx = 0; dx <= 10; dx++)
+          {
+            uint16_t pixelMask = (uint16_t)(1 << (15 - dx)) & mask;
+            if ((visited[dy] & pixelMask) && bitRead(screenBufferNew[dy], 15 - dx))
+              ledDriver.setPixel(dx, dy, color, brightness);
+            else if (!(visited[dy] & pixelMask) && bitRead(screenBufferOld[dy], 15 - dx))
+              ledDriver.setPixel(dx, dy, colorold, brightness);
+            if (dx == x && dy == y) ledDriver.setPixel(dx, dy, WHITE, brightness);
+          }
+        }
+        ledDriver.show();
+        handle_Webserver(__LINE__);
+        delay(TRANSITION_SPEED / 3 > 5 ? TRANSITION_SPEED / 3 : 5);
+      }
+    }
+    else
+    {
+      for (int8_t x = 10; x >= 0; x--)
+      {
+        visited[y] |= (uint16_t)(1 << (15 - x)) & mask;
+        ledDriver.clear();
+        for (uint8_t dy = 0; dy <= 9; dy++)
+        {
+          for (uint8_t dx = 0; dx <= 10; dx++)
+          {
+            uint16_t pixelMask = (uint16_t)(1 << (15 - dx)) & mask;
+            if ((visited[dy] & pixelMask) && bitRead(screenBufferNew[dy], 15 - dx))
+              ledDriver.setPixel(dx, dy, color, brightness);
+            else if (!(visited[dy] & pixelMask) && bitRead(screenBufferOld[dy], 15 - dx))
+              ledDriver.setPixel(dx, dy, colorold, brightness);
+            if (dx == x && dy == y) ledDriver.setPixel(dx, dy, WHITE, brightness);
+          }
+        }
+        ledDriver.show();
+        handle_Webserver(__LINE__);
+        delay(TRANSITION_SPEED / 3 > 5 ? TRANSITION_SPEED / 3 : 5);
+      }
+    }
+  }
+
+  transitionInProgress = false;
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
 void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
 #ifdef DEBUG
@@ -3893,6 +3980,89 @@ void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[
     lastMode = MODE_TIME;
   }
 }
+
+//******************************************************************************
+// DDP-Empfang (Distributed Display Protocol, z.B. LedFx)
+// Sobald Daten ankommen schaltet die Uhr automatisch auf MODE_DDP (Display).
+// Kommen DDP_TIMEOUT ms keine Daten mehr an, geht es automatisch zurück zur Uhrzeit.
+//******************************************************************************
+#ifdef DDP_ENABLED
+void showDdpFrame()
+{
+  for (uint16_t num = 0; num < NUMPIXELS; num++)
+  {
+    ledDriver.setPixelRGB(num, ddpBuffer[num * 3], ddpBuffer[num * 3 + 1], ddpBuffer[num * 3 + 2]);
+  }
+  ledDriver.show();
+}
+
+void handleDdp()
+{
+  if (!WiFi.isConnected()) return;
+
+  uint8_t packetCount = 0;
+  int packetSize;
+
+  // Mehrere Pakete pro Loop-Durchlauf abarbeiten (max. 10), damit kein Stau entsteht
+  while (packetCount < 10 && (packetSize = ddpUdp.parsePacket()) > 0)
+  {
+    packetCount++;
+    if (packetSize < 10)
+    {
+      // Paket zu klein für DDP-Header -> verwerfen
+      while (ddpUdp.available()) ddpUdp.read();
+      continue;
+    }
+
+    uint8_t header[10];
+    ddpUdp.read(header, 10);
+
+    // Datenoffset (Byte 4-7) und Datenlänge (Byte 8-9), jeweils Big Endian
+    uint32_t dataOffset = ((uint32_t)header[4] << 24) | ((uint32_t)header[5] << 16) | ((uint32_t)header[6] << 8) | header[7];
+    uint16_t dataLen = ((uint16_t)header[8] << 8) | header[9];
+
+    // Nutzdaten in den Framebuffer kopieren (auf Empfangsgröße begrenzt)
+    if (dataOffset < sizeof(ddpBuffer))
+    {
+      uint16_t maxLen = sizeof(ddpBuffer) - dataOffset;
+      uint16_t toRead = min(dataLen, maxLen);
+      uint16_t readLen = ddpUdp.read(ddpBuffer + dataOffset, toRead);
+      (void)readLen;
+    }
+    // Rest des Pakets verwerfen (überzählige oder nicht auswertbare Bytes)
+    while (ddpUdp.available()) ddpUdp.read();
+
+    lastDdpPacket = millis();
+  }
+
+  if (packetCount > 0)
+  {
+    if (mode != MODE_DDP)
+    {
+#ifdef DEBUG
+      Serial.println(F("DDP-Daten empfangen -> MODE_DDP"));
+#endif
+      // Ohne Transition direkt umschalten, damit das Bild sofort kommt
+      lastMode = mode;
+      mode = MODE_DDP;
+      modeTimeout = 0;
+      screenBufferNeedsUpdate = false;
+      ddpActive = true;
+    }
+    showDdpFrame();
+  }
+
+  // Timeout: keine Daten mehr -> automatisch zurück zur Uhrzeit
+  if (ddpActive && (millis() - lastDdpPacket > DDP_TIMEOUT))
+  {
+#ifdef DEBUG
+    Serial.println(F("DDP-Timeout -> zurück zu MODE_TIME"));
+#endif
+    ddpActive = false;
+    setMode(MODE_TIME);
+  }
+}
+#endif
 
 void writeScreenBuffer(uint16_t screenBuffer[], uint8_t color, uint8_t brightness)
 {
@@ -4871,6 +5041,7 @@ void setupWebServer()
 
   webServer.on(F("/animationmenue"), startAnimationsmenue);     //Starte Animationsmenü
   webServer.on(F("/myaniselect"), HTTP_POST, handleaniselect);  //Verarbeitung Animationsauswahl
+  webServer.on(F("/myaniselect"), HTTP_GET, handleaniselect);
   webServer.on(F("/makeanimation"), startmakeAnimation);        //Starte Animationsoberfläche
   webServer.on(F("/handlemakeanimation"), handlemakeAnimation); //Verarbeite Animationsoberfläche
 
@@ -5700,6 +5871,7 @@ void debugClock()
   else if (akt_transition == TRANSITION_MITTE_LINKSHERUM) message += F(LANG_TRANSITION_15);
   else if (akt_transition == TRANSITION_QUADRATE)      message += F(LANG_TRANSITION_16);
   else if (akt_transition == TRANSITION_KREISE)        message += F(LANG_TRANSITION_17);
+  else if (akt_transition == TRANSITION_SNAKE)         message += F(LANG_TRANSITION_18);
   else
     message += F("unbekannt");
   message += F(" </small></li>\n");
@@ -6708,6 +6880,11 @@ void handleButtonSettings()
   message += F(">"
                LANG_TRANSITION_17
                "</option>"
+               "<option value=\"18\"");
+  if (settings.mySettings.transition == 18) message += F(" selected");
+  message += F(">"
+               LANG_TRANSITION_18
+               "</option>"
                "</optgroup>"
                "<optgroup label=\""
                LANG_ALL
@@ -6973,14 +7150,18 @@ void handleCommitSettings()
     if (settings.mySettings.alarm1Time != alarmTimeFromWeb)
       settings.mySettings.alarm1 = true;
     settings.mySettings.alarm1Time = alarmTimeFromWeb;
-    settings.mySettings.alarm1Weekdays =
-      webServer.arg("a1w1").toInt() +
-      webServer.arg("a1w2").toInt() +
-      webServer.arg("a1w3").toInt() +
-      webServer.arg("a1w4").toInt() +
-      webServer.arg("a1w5").toInt() +
-      webServer.arg("a1w6").toInt() +
-      webServer.arg("a1w7").toInt();
+  }
+  for (uint8_t weekday = 1; weekday <= 7; weekday++)
+  {
+    String argument = "a1w" + String(weekday);
+    if (webServer.arg(argument) != "")
+    {
+      uint16_t weekdayBit = 1U << weekday;
+      if (webServer.arg(argument).toInt() == 0)
+        settings.mySettings.alarm1Weekdays &= ~weekdayBit;
+      else if (webServer.arg(argument).toInt() == weekdayBit)
+        settings.mySettings.alarm1Weekdays |= weekdayBit;
+    }
   }
   // ------------------------------------------------------------------------
   //Alarm2
@@ -6992,14 +7173,18 @@ void handleCommitSettings()
     if (settings.mySettings.alarm2Time != alarmTimeFromWeb)
       settings.mySettings.alarm2 = true;
     settings.mySettings.alarm2Time = alarmTimeFromWeb;
-    settings.mySettings.alarm2Weekdays =
-      webServer.arg("a2w1").toInt() +
-      webServer.arg("a2w2").toInt() +
-      webServer.arg("a2w3").toInt() +
-      webServer.arg("a2w4").toInt() +
-      webServer.arg("a2w5").toInt() +
-      webServer.arg("a2w6").toInt() +
-      webServer.arg("a2w7").toInt();
+  }
+  for (uint8_t weekday = 1; weekday <= 7; weekday++)
+  {
+    String argument = "a2w" + String(weekday);
+    if (webServer.arg(argument) != "")
+    {
+      uint16_t weekdayBit = 1U << weekday;
+      if (webServer.arg(argument).toInt() == 0)
+        settings.mySettings.alarm2Weekdays &= ~weekdayBit;
+      else if (webServer.arg(argument).toInt() == weekdayBit)
+        settings.mySettings.alarm2Weekdays |= weekdayBit;
+    }
   }
   // ------------------------------------------------------------------------
   // Stundenschlag
@@ -7906,9 +8091,28 @@ void showMakeAnimation(uint8_t brightness)
 //Verarbeitung Animationsauswahl
 void handleaniselect()
 {
-  if ( webServer.arg("value") != "BACK" ) // wenn wir vom Editor zurückkommen
+  String selectedAnimation = webServer.arg("value");
+  if ( selectedAnimation != "BACK" ) // wenn wir vom Editor zurückkommen
   {
-    animation = webServer.arg("value");
+    bool numericValue = selectedAnimation.length() > 0;
+    for (uint16_t i = 0; i < selectedAnimation.length(); i++)
+    {
+      if (selectedAnimation[i] < '0' || selectedAnimation[i] > '9') numericValue = false;
+    }
+    if (numericValue)
+    {
+      int animationIndex = selectedAnimation.toInt() - 1;
+      if (animationIndex < 0 || animationIndex > MAXANIMATION || myanimationslist[animationIndex].length() == 0)
+      {
+        webServer.send(404, TEXT_PLAIN, String(F("Animation nicht gefunden: ")) + selectedAnimation);
+        return;
+      }
+      animation = myanimationslist[animationIndex];
+    }
+    else
+    {
+      animation = selectedAnimation;
+    }
     animation.toUpperCase();
 #ifdef  DEBUG_ANIMATION
   Serial.println("Animation gewählt: " + animation );
@@ -7923,6 +8127,11 @@ void handleaniselect()
   akt_aniframe = 0;
   akt_aniloop = 0;
   bool load = loadAnimation(animation);
+  if (!load)
+  {
+    webServer.send(404, TEXT_PLAIN, String(F("Animation nicht gefunden: ")) + animation);
+    return;
+  }
   delay(100);
   mode = MODE_SHOWANIMATION;
   screenBufferNeedsUpdate = true;

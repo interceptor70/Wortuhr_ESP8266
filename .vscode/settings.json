@@ -1,0 +1,9 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "/^git --version ; python --version$/": {
+            "approve": true,
+            "matchCommandLine": true
+        }
+    },
+    "cmake.sourceDirectory": "C:/Users/Interceptor/Wortuhr-GH-Github/lib_disabled/Arduino_JSON_wrong_arduinojsonv7"
+}

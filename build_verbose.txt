@@ -1,0 +1,1379 @@
+Processing nodemcuv2 (platform: espressif8266; board: nodemcuv2; framework: arduino; monitor_speed: 115200; build_flags: -std=gnu++11; lib_extra_dirs: src/lib; lib_ldf_mode: deep; lib_deps: Adafruit BusIO, ArduinoHttpClient, Arduino_JSON@0.1.0, DFRobotDFPlayerMini, DS3232RTC, Time, Adafruit BME280 Library, Adafruit Unified Sensor, Adafruit NeoPixel, SunRise; lib_ignore: src/lib/Adafruit_NeoPixel/examples, src/lib/Adafruit_NeoPixel/examples/StrandtestBLE, src/lib/Adafruit_NeoPixel/examples/StrandtestBLE_nodelay, src/lib/Arduino_JSON, src/lib/Arduino_JSON/extras, src/lib/Arduino_JSON/examples, src/lib/Arduino_JSON/extras/tests, src/lib/Arduino_JSON/extras/fuzzing, src/lib/IRremoteESP8266/test_ignored)
+--------------------------------------------------------------------------------
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/nodemcuv2.html
+PLATFORM: Espressif 8266 (2024.9.0) (https://github.com/tasmota/platform-espressif8266/releases/download/2024.09.00/platform-espressif8266.zip) > NodeMCU 1.0 (ESP-12E Module)
+HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+PACKAGES: 
+ - framework-arduinoespressif8266 @ 2.7.8 (https://github.com/tasmota/Arduino/releases/download/2.7.8/esp8266-2.7.8.zip) 
+ - tool-esptoolpy @ 4.7.6 (https://github.com/tasmota/esptool/releases/download/v4.7.6/esptool.zip) 
+ - toolchain-xtensa @ 2.40802.200502 (4.8.2)
+xtensa-lx106-elf-g++ -o "C:\Users\Interceptor\Wortuhr-GH-Github\src\Wortuhr_mp3.ino.cpp" -x c++ -fpreprocessed -dD -E "C:\Users\Interceptor\AppData\Local\Temp\tmp43cii26y"
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino:262:34: warning: missing terminating " character [enabled by default]
+ const char fshtml1[] PROGMEM =  R"FSHTML1(
+                                  ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino:320:9: warning: missing terminating " character [enabled by default]
+ )FSHTML1";
+         ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino:323:34: warning: missing terminating " character [enabled by default]
+ const char fshtml2[] PROGMEM =  R"FSHTML2(
+                                  ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino:339:9: warning: missing terminating " character [enabled by default]
+ )FSHTML2";
+         ^
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ deep, Compatibility ~ soft
+Found 35 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- Adafruit BusIO @ 1.17.4 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\.pio\libdeps\nodemcuv2\Adafruit BusIO)
+|   |-- Wire @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Wire)
+|   |-- SPI @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\SPI)
+|-- ArduinoHttpClient @ 0.6.1 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\.pio\libdeps\nodemcuv2\ArduinoHttpClient)
+|-- Arduino_JSON @ 0.1.0 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\.pio\libdeps\nodemcuv2\Arduino_JSON)
+|-- DFRobotDFPlayerMini @ 1.0.6 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\DFRobotDFPlayerMini)
+|-- DS3232RTC @ 3.1.2 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\DS3232RTC)
+|   |-- Time @ 1.6.1 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\TimeLib)
+|   |-- Wire @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Wire)
+|-- Time @ 1.6.1 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\TimeLib)
+|-- Adafruit BME280 Library @ 2.3.0 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\Adafruit_BME280)
+|   |-- Adafruit BusIO @ 1.17.4 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\.pio\libdeps\nodemcuv2\Adafruit BusIO)
+|   |   |-- Wire @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Wire)
+|   |   |-- SPI @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\SPI)
+|   |-- Adafruit Unified Sensor @ 1.1.15 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\Adafruit_Sensor)
+|-- Adafruit Unified Sensor @ 1.1.15 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\Adafruit_Sensor)
+|-- Adafruit NeoPixel @ 1.15.5 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\Adafruit_NeoPixel)
+|-- SunRise @ 2.1.0 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\SunRise)
+|-- ArduinoOTA @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ArduinoOTA)
+|   |-- ESP8266WiFi @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi)
+|   |-- ESP8266mDNS @ 1.2 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266mDNS)
+|   |   |-- ESP8266WiFi @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi)
+|-- ESP8266HTTPUpdateServer @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266HTTPUpdateServer)
+|-- ESP8266mDNS @ 1.2 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266mDNS)
+|   |-- ESP8266WiFi @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi)
+|-- ESP8266WebServer @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WebServer)
+|-- ESP8266WiFi @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi)
+|-- IRremoteESP8266 @ 2.9.0 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\IRremoteESP8266)
+|-- LittleFS(esp8266) @ 0.1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\LittleFS)
+|-- EspSoftwareSerial @ 5.0.4 (License: Unknown, Path: C:\Users\Interceptor\Wortuhr-GH-Github\src\lib\SoftwareSerial)
+|-- SPI @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\SPI)
+|-- Ticker @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Ticker)
+|-- Wire @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Wire)
+|-- EEPROM @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\EEPROM)
+|-- DNSServer @ 1.1.1 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\DNSServer)
+|   |-- ESP8266WiFi @ 1.0 (License: Unknown, Path: C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi)
+Building in release mode
+xtensa-lx106-elf-g++ -o .pio\build\nodemcuv2\src\Wortuhr_mp3.ino.cpp.o -c -std=gnu++11 -fno-rtti -std=gnu++11 -Os -mlongcalls -mtext-section-literals -falign-functions=4 -U__STRICT_ANSI__ -ffunction-sections -fdata-sections -fno-exceptions -Wall -DPLATFORMIO=60119 -DESP8266 -DARDUINO_ARCH_ESP8266 -DARDUINO_ESP8266_NODEMCU_ESP12E -DF_CPU=80000000L -D__ets__ -DICACHE_FLASH -DARDUINO=10805 -DARDUINO_BOARD=\"PLATFORMIO_NODEMCUV2\" -DFLASHMODE_DIO -DLWIP_OPEN_SRC -DNONOSDK22x_190703=1 -DTCP_MSS=536 -DLWIP_FEATURES=1 -DLWIP_IPV6=0 -DVTABLES_IN_FLASH -Isrc -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\DNSServer\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\EEPROM -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Ticker\src -Isrc\lib\SoftwareSerial\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\LittleFS\src -Isrc\lib\IRremoteESP8266\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WebServer\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266HTTPUpdateServer\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ArduinoOTA -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266mDNS\src -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\ESP8266WiFi\src -Isrc\lib\SunRise -Isrc\lib\Adafruit_NeoPixel -Isrc\lib\Adafruit_BME280 -Isrc\lib\Adafruit_Sensor -Isrc\lib\DS3232RTC\src -Isrc\lib\TimeLib -Isrc\lib\DFRobotDFPlayerMini -I.pio\libdeps\nodemcuv2\Arduino_JSON\src -I.pio\libdeps\nodemcuv2\ArduinoHttpClient\src "-I.pio\libdeps\nodemcuv2\Adafruit BusIO" -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\SPI -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\libraries\Wire -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\tools\sdk\include -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\tools\sdk\libc\xtensa-lx106-elf\include -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\cores\esp8266 -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\tools\sdk\lwip2\include -IC:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\variants\nodemcu src\Wortuhr_mp3.ino.cpp
+In file included from C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:106:0:
+src\Configuration.h:402:0: warning: "PIN_WIRE_SCL" redefined [enabled by default]
+ #define PIN_WIRE_SCL     SCL    // D1,SCL  D1,SCL             SCL
+ ^
+In file included from C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\cores\esp8266/Arduino.h:296:0,
+                 from C:\Users\Interceptor\AppData\Local\Temp\tmp43cii26y:1:
+C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\variants\nodemcu/pins_arduino.h:30:0: note: this is the location of the previous definition
+ #define PIN_WIRE_SCL (5)
+ ^
+In file included from C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:106:0:
+src\Configuration.h:403:0: warning: "PIN_WIRE_SDA" redefined [enabled by default]
+ #define PIN_WIRE_SDA     SDA    // D2,SDA  D2,SDA             SDA
+ ^
+In file included from C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\cores\esp8266/Arduino.h:296:0,
+                 from C:\Users\Interceptor\AppData\Local\Temp\tmp43cii26y:1:
+C:\Users\Interceptor\.platformio\packages\framework-arduinoespressif8266@src-d511663afc915c38a427cdbbf0388a39\variants\nodemcu/pins_arduino.h:29:0: note: this is the location of the previous definition
+ #define PIN_WIRE_SDA (4)
+ ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:5815:89: warning: invalid suffix on literal; C++11 requires a space between literal and identifier [-Wliteral-suffix]
+   message += F("<h2>"); message += String(settings.mySettings.systemname); message += F(" "LANG_SETTINGS "</h2>");
+                                                                                         ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'void loop()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1456:62: warning: statement has no effect [-Wunused-value]
+           if (autoModeChangeTimer < 10 ) autoModeChangeTimer + 10;
+                                                              ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1457:52: warning: statement has no effect [-Wunused-value]
+           if (showEventTimer < 10 ) showEventTimer + 10;
+                                                    ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1490:62: warning: statement has no effect [-Wunused-value]
+           if (autoModeChangeTimer < 10 ) autoModeChangeTimer + 10;
+                                                              ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1491:52: warning: statement has no effect [-Wunused-value]
+           if (showEventTimer < 10 ) showEventTimer + 10;
+                                                    ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:2509:39: warning: suggest parentheses around '+' inside '<<' [-Wparentheses]
+             matrix[2 + z] |= (b << 11 + y) & 0b1111111111100000;
+                                       ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:2512:38: warning: suggest parentheses around '+' inside '<<' [-Wparentheses]
+             matrix[2 + z] |= (b << 5 + y) & 0b1111111111100000;
+                                      ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:2515:38: warning: suggest parentheses around '-' inside '<<' [-Wparentheses]
+             matrix[2 + z] |= (b << y - 1) & 0b1111111111100000;
+                                      ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1978:12: warning: enumeration value 'MODE_COUNT' not handled in switch [-Wswitch]
+     switch (mode)
+            ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1978:12: warning: enumeration value 'MODE_GAME' not handled in switch [-Wswitch]
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:1978:12: warning: enumeration value 'MODE_LAST' not handled in switch [-Wswitch]
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'void matrix_regen(uint16_t*, uint16_t*, uint8_t, uint8_t)':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:3189:11: warning: unused variable 'mstep' [-Wunused-variable]
+   uint8_t mstep = 0;
+           ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'bool kreistoBuffer(uint16_t*, uint16_t*, int8_t, int8_t, int8_t)':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:3508:12: warning: unused variable 'tst' [-Wunused-variable]
+   uint16_t tst = 0;
+            ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'void handleevents()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:7760:10: warning: unused variable 'save' [-Wunused-variable]
+     bool save = saveEvents();
+          ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'void handleaniselect()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:7925:8: warning: unused variable 'load' [-Wunused-variable]
+   bool load = loadAnimation(animation);
+        ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino: In function 'void handleFSExplorer()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/LittleFS.ino:496:10: warning: unused variable 'x' [-Wunused-variable]
+     bool x=handleList();
+          ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_bricks.ino: In function 'void runBricks()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_bricks.ino:153:63: warning: comparison between signed and unsigned integer expressions [-Wsign-compare]
+     while ((curTime - prevUpdateTime) < START_DELAY - Stage * 10 );
+                                                               ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_bricks.ino: In function 'void checkBallOutOfBounds()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_bricks.ino:346:8: warning: variable 'hitBound' set but not used [-Wunused-but-set-variable]
+   bool hitBound = false;
+        ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_main.ino: In function 'void handleGameControl()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_main.ino:64:8: warning: variable 'buttonret' set but not used [-Wunused-but-set-variable]
+   bool buttonret;
+        ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_snake.ino: In function 'void newApple()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_snake.ino:226:9: warning: unused variable 'i' [-Wunused-variable]
+     int i=curLength-1;
+         ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_tetris.ino: In function 'boolean checkSidesCollision(Brick*)':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_tetris.ino:287:14: warning: variable 'fy' set but not used [-Wunused-but-set-variable]
+   uint8_t fx,fy;
+              ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino: In function 'void changecolor()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:3985:24: warning: 'bghue_max' may be used uninitialized in this function [-Wmaybe-uninitialized]
+         if ( (colorhue < bghue_max && colorhue > 0) || ( colorhue > bghue_min && colorhue < 360 ))
+                        ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:3985:67: warning: 'bghue_min' may be used uninitialized in this function [-Wmaybe-uninitialized]
+         if ( (colorhue < bghue_max && colorhue > 0) || ( colorhue > bghue_min && colorhue < 360 ))
+                                                                   ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/Wortuhr_mp3.ino:3971:18: warning: 'bghue' may be used uninitialized in this function [-Wmaybe-uninitialized]
+       if ( bghue == -2 && newcolor == WHITE) break;
+                  ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_4gewinnt.ino: In function 'void markiereGewinnSteine()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_4gewinnt.ino:517:78: warning: 'gewinnerfarbe' may be used uninitialized in this function [-Wmaybe-uninitialized]
+         else ledDriver.setPixel(pruefx+1,pruefy+1,gewinnerfarbe,abcBrightness);
+                                                                              ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_memory.ino: In function 'bool moveMCursor(uint8_t&, uint8_t&, uint8_t&, uint8_t&, uint8_t)':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_memory.ino:458:34: warning: 'posyneu' may be used uninitialized in this function [-Wmaybe-uninitialized]
+             posyneu = posyneu + 1;
+                                  ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_memory.ino:438:34: warning: 'posxneu' may be used uninitialized in this function [-Wmaybe-uninitialized]
+             posxneu = posxneu + 1; 
+                                  ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_memory.ino: In function 'void runMemory()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_memory.ino:212:11: warning: 'AKarte' may be used uninitialized in this function [-Wmaybe-uninitialized]
+           if ( board[posBx][posBy] == AKarte)
+           ^
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_tetris.ino: In function 'void runTetris()':
+C:/Users/Interceptor/Wortuhr-GH-Github/src/spiel_tetris.ino:71:23: warning: 'curTime' may be used uninitialized in this function [-Wmaybe-uninitialized]
+     } while ((curTime - prevUpdateTime) < brickSpeed); //Zeit bis der nõchste Schritt kommt
+                       ^
+<lambda>(["checkprogsize"], [".pio\build\nodemcuv2\firmware.elf"])
+MethodWrapper(["checkprogsize"], [".pio\build\nodemcuv2\firmware.elf"])
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=======   ]  67.7% (used 55440 bytes from 81920 bytes)
+Flash: [======    ]  59.4% (used 620336 bytes from 1044464 bytes)
+.pio\build\nodemcuv2\firmware.elf  :
+
+section                                                                                                                                                                                                                                                              size         addr
+
+.data                                                                                                                                                                                                                                                                1684   1073643520
+
+.noinit                                                                                                                                                                                                                                                                 4   1073645204
+
+.text                                                                                                                                                                                                                                                                 400   1074790400
+
+.irom0.text                                                                                                                                                                                                                                                        582360   1075843088
+
+.text1                                                                                                                                                                                                                                                              30312   1074790800
+
+.rodata                                                                                                                                                                                                                                                              5580   1073645216
+
+.bss                                                                                                                                                                                                                                                                48176   1073650800
+
+.comment                                                                                                                                                                                                                                                             5065            0
+
+.xtensa.info                                                                                                                                                                                                                                                           56            0
+
+.xt.lit._ZNK6String9substringEj                                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN6String7replaceEPKcS1_                                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZN2fs4FileD2Ev                                                                                                                                                                                                                                                 8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE20responseCodeToStringEi                                                                                                                                                                           8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE10sendHeaderERK6StringS5_b                                                                                                                                                                         8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_prepareHeaderER6StringiPKcj                                                                                                                                                                     8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE11sendContentERK6String                                                                                                                                                                            8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE13sendContent_PEPKc                                                                                                                                                                                0            0
+
+.xt.prop._ZNK6String6lengthEv                                                                                                                                                                                                                                          84            0
+
+.xt.prop._ZNK6String9substringEj                                                                                                                                                                                                                                       72            0
+
+.xt.prop._ZN6String7replaceEPKcS1_                                                                                                                                                                                                                                     48            0
+
+.xt.prop._ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                                                      48            0
+
+.xt.prop._ZN2fs4FileD2Ev                                                                                                                                                                                                                                               48            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE20responseCodeToStringEi                                                                                                                                                                        516            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE10sendHeaderERK6StringS5_b                                                                                                                                                                       72            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_prepareHeaderER6StringiPKcj                                                                                                                                                                  132            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE11sendContentERK6String                                                                                                                                                                          84            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE13sendContent_PEPKc                                                                                                                                                                              72            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvEPS0_E9_M_invokeERKSt9_Any_data                                                                                                                                                                                                   36            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIPFvvEE10_M_managerERSt9_Any_dataRKS4_St18_Manager_operation                                                                                                                                                              84            0
+
+.xt.prop._ZNSt14_Function_baseD2Ev                                                                                                                                                                                                                                     48            0
+
+.xt.prop._ZNSt8functionIFvvEE4swapERS1_                                                                                                                                                                                                                                36            0
+
+.xt.lit._ZN3UriD2Ev                                                                                                                                                                                                                                                     8            0
+
+.xt.lit._ZN3UriD0Ev                                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE9canUploadE6String                                                                                                                                                                                   0            0
+
+.xt.lit._ZN3Uri9canHandleERK6StringRSt6vectorIS0_SaIS0_EE                                                                                                                                                                                                               0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvvEEPS3_EEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                       0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvbEEPS3_bEEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                      0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerIN16esp8266webserver14nullArgHandlerEE10_M_managerERSt9_Any_dataRKS4_St18_Manager_operation                                                                                                                                 0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerIN16esp8266webserver15storeArgHandlerI10WiFiServerEEE10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation                                                                                                                  0            0
+
+.xt.lit._ZNK3Uri5cloneEv                                                                                                                                                                                                                                                0            0
+
+.xt.lit._ZN16esp8266webserver14RequestHandlerI10WiFiServerED2Ev                                                                                                                                                                                                         8            0
+
+.xt.lit._ZN16esp8266webserver14RequestHandlerI10WiFiServerED0Ev                                                                                                                                                                                                         0            0
+
+.xt.lit._ZNK6String10startsWithEPK19__FlashStringHelper                                                                                                                                                                                                                 0            0
+
+.xt.lit._ZN6String7replaceEPKcRKS_                                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerED2Ev                                                                                                                                                                                                 8            0
+
+.xt.lit._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerED0Ev                                                                                                                                                                                                 0            0
+
+.xt.lit._ZN3UriC2EPKc                                                                                                                                                                                                                                                   0            0
+
+.xt.lit._ZNKSt8functionIFvvEEclEv                                                                                                                                                                                                                                       8            0
+
+.xt.lit._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE6handleERNS_24ESP8266WebServerTemplateIS1_EE10HTTPMethod6String                                                                                                                                      8            0
+
+.xt.lit._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE6uploadERNS_24ESP8266WebServerTemplateIS1_EE6StringR10HTTPUpload                                                                                                                                     0            0
+
+.xt.lit._ZNSt8functionIFvvEEC2ISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvvEEPS5_EEvEET_                                                                                                                                                                                      8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3UriSt8functionIFvvEE                                                                                                                                                                        0            0
+
+.xt.lit._ZNSt8functionIFvvEEC2ISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvbEEPS5_bEEvEET_                                                                                                                                                                                     8            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE3argERK6String                                                                                                                                                                                    8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15RequestArgumentD2Ev                                                                                                                                                                              0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14collectHeadersEPPKcj                                                                                                                                                                             8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_collectHeaderEPKcS4_                                                                                                                                                                            0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE22_parseArgumentsPrivateERK6StringSt8functionIFvRS3_S7_S5_iiiiEE                                                                                                                                   0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_parseArgumentsERK6String                                                                                                                                                                        8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_uploadReadByteER10WiFiClient                                                                                                                                                                    0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE23_parseFormUploadAbortedEv                                                                                                                                                                        0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE16_uploadWriteByteEh                                                                                                                                                                               8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE10_parseFormER10WiFiClientRK6Stringj                                                                                                                                                               8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE13_parseRequestER10WiFiClient                                                                                                                                                                      8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE9urlDecodeERK6String                                                                                                                                                                               8            0
+
+.xt.lit._ZNSt17_Function_handlerIFvR6StringS1_RKS0_iiiiEN16esp8266webserver15storeArgHandlerI10WiFiServerEEE9_M_invokeERKSt9_Any_dataS1_S1_S3_iiii                                                                                                                      0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerED2Ev                                                                                                                                                                                               8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE4sendEiPKcRK6String                                                                                                                                                                                0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_handleRequestEv                                                                                                                                                                                 8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE12handleClientEv                                                                                                                                                                                   0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6send_PEiPKcS4_                                                                                                                                                                                    8            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerE9canHandleE10HTTPMethod6String                                                                                                                                                                             36            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerE6handleERNS_24ESP8266WebServerTemplateIS1_EE10HTTPMethod6String                                                                                                                                            36            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerE9canUploadE6String                                                                                                                                                                                         36            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerE6uploadERNS_24ESP8266WebServerTemplateIS1_EE6StringR10HTTPUpload                                                                                                                                           36            0
+
+.xt.prop._ZNSt17_Function_handlerIFvR6StringS1_RKS0_iiiiEN16esp8266webserver14nullArgHandlerEE9_M_invokeERKSt9_Any_dataS1_S1_S3_iiii                                                                                                                                   36            0
+
+.xt.prop._ZN3UriD2Ev                                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN3UriD0Ev                                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE9canUploadE6String                                                                                                                                                                                 60            0
+
+.xt.prop._ZN3Uri9canHandleERK6StringRSt6vectorIS0_SaIS0_EE                                                                                                                                                                                                             48            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE9canHandleE10HTTPMethod6String                                                                                                                                                                     60            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvvEEPS3_EEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                    108            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvbEEPS3_bEEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                   108            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIN16esp8266webserver14nullArgHandlerEE10_M_managerERSt9_Any_dataRKS4_St18_Manager_operation                                                                                                                              108            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIN16esp8266webserver15storeArgHandlerI10WiFiServerEEE10_M_managerERSt9_Any_dataRKS6_St18_Manager_operation                                                                                                               108            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvESt5_BindIFSt7_Mem_fnIM11WiFiManagerFvvEEPS3_EEE9_M_invokeERKSt9_Any_data                                                                                                                                                         48            0
+
+.xt.prop._ZNK3Uri5cloneEv                                                                                                                                                                                                                                              48            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvESt5_BindIFSt7_Mem_fnIM11WiFiManagerFvbEEPS3_bEEE9_M_invokeERKSt9_Any_data                                                                                                                                                        48            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerED2Ev                                                                                                                                                                                                       84            0
+
+.xt.prop._ZN16esp8266webserver14RequestHandlerI10WiFiServerED0Ev                                                                                                                                                                                                       48            0
+
+.xt.prop._ZNK6String10startsWithEPK19__FlashStringHelper                                                                                                                                                                                                               48            0
+
+.xt.prop._ZN6String7replaceEPKcRKS_                                                                                                                                                                                                                                    48            0
+
+.xt.prop._ZNK6String7wbufferEv                                                                                                                                                                                                                                         48            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerED2Ev                                                                                                                                                                                               60            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerED0Ev                                                                                                                                                                                               48            0
+
+.xt.prop._ZN3UriC2EPKc                                                                                                                                                                                                                                                 48            0
+
+.xt.prop._ZNSt8functionIFvvEEC2ERKS1_                                                                                                                                                                                                                                  48            0
+
+.xt.prop._ZNKSt8functionIFvvEEclEv                                                                                                                                                                                                                                     60            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE6handleERNS_24ESP8266WebServerTemplateIS1_EE10HTTPMethod6String                                                                                                                                    60            0
+
+.xt.prop._ZN16esp8266webserver22FunctionRequestHandlerI10WiFiServerE6uploadERNS_24ESP8266WebServerTemplateIS1_EE6StringR10HTTPUpload                                                                                                                                   60            0
+
+.xt.prop._ZNSt8functionIFvvEEC2ISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvvEEPS5_EEvEET_                                                                                                                                                                                    48            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3UriSt8functionIFvvEE                                                                                                                                                                      72            0
+
+.xt.prop._ZNSt8functionIFvvEEC2ISt5_BindIFSt7_Mem_fnIM11WiFiManagerFvbEEPS5_bEEvEET_                                                                                                                                                                                   48            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE3argERK6String                                                                                                                                                                                 144            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15RequestArgumentD2Ev                                                                                                                                                                            48            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14collectHeadersEPPKcj                                                                                                                                                                          144            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_collectHeaderEPKcS4_                                                                                                                                                                          96            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE22_parseArgumentsPrivateERK6StringSt8functionIFvRS3_S7_S5_iiiiEE                                                                                                                                240            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_parseArgumentsERK6String                                                                                                                                                                     120            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_uploadReadByteER10WiFiClient                                                                                                                                                                 144            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE23_parseFormUploadAbortedEv                                                                                                                                                                      60            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE16_uploadWriteByteEh                                                                                                                                                                             72            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE10_parseFormER10WiFiClientRK6Stringj                                                                                                                                                            924            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE13_parseRequestER10WiFiClient                                                                                                                                                                   588            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE9urlDecodeERK6String                                                                                                                                                                            108            0
+
+.xt.prop._ZNSt17_Function_handlerIFvR6StringS1_RKS0_iiiiEN16esp8266webserver15storeArgHandlerI10WiFiServerEEE9_M_invokeERKSt9_Any_dataS1_S1_S3_iiii                                                                                                                    72            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerED2Ev                                                                                                                                                                                            120            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE4sendEiPKcRK6String                                                                                                                                                                              60            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE14_handleRequestEv                                                                                                                                                                              132            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE12handleClientEv                                                                                                                                                                                264            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6send_PEiPKcS4_                                                                                                                                                                                  84            0
+
+.xt.prop._ZTV3Uri                                                                                                                                                                                                                                                      12            0
+
+.xt.prop._ZTVN16esp8266webserver14RequestHandlerI10WiFiServerEE                                                                                                                                                                                                        12            0
+
+.xt.prop._ZTVN16esp8266webserver22FunctionRequestHandlerI10WiFiServerEE                                                                                                                                                                                                12            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation           0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE0_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation          0            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE1_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation          0            0
+
+.xt.lit._ZNK6StringneERKS_                                                                                                                                                                                                                                              0            0
+
+.xt.lit._ZNK6StringneEPKc                                                                                                                                                                                                                                               0            0
+
+.xt.lit._ZNK6String10startsWithEPKc                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZNK6String8endsWithEPK19__FlashStringHelper                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN10MD5Builder3addERK6String                                                                                                                                                                                                                                   0            0
+
+.xt.lit._ZN3UriC2EPK19__FlashStringHelper                                                                                                                                                                                                                               0            0
+
+.xt.lit._ZNSt8functionIFvvEEC2IPS0_vEET_                                                                                                                                                                                                                                0            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE7argNameEi                                                                                                                                                                                        0            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE3argEi                                                                                                                                                                                            0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3Uri10HTTPMethodSt8functionIFvvEES9_                                                                                                                                                         0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3Uri10HTTPMethodSt8functionIFvvEE                                                                                                                                                            0            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6hasArgERK6String                                                                                                                                                                                 0            0
+
+.xt.lit._ZNSt10_List_baseISt5tupleII6StringS1_iEESaIS2_EE8_M_clearEv                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_                                                                                                           8            0
+
+.xt.lit._ZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE16_setUpdaterErrorEv                                                                                                                                                                 8            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE9hasHeaderERK6String                                                                                                                                                                              0            0
+
+.xt.lit._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6headerERK6String                                                                                                                                                                                 0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE18authenticateDigestERK6StringS5_                                                                                                                                                                  8            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE12authenticateEPKcS4_                                                                                                                                                                              0            0
+
+.xt.lit._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE1_clEv                                                                                             8            0
+
+.xt.lit._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE1_E9_M_invokeERKSt9_Any_data                                              0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE4sendEiRK6StringS5_                                                                                                                                                                                0            0
+
+.xt.lit._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_streamFileCoreEjRK6StringS5_                                                                                                                                                                    8            0
+
+.xt.lit._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE_clEv                                                                                              8            0
+
+.xt.lit._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE_E9_M_invokeERKSt9_Any_data                                               0            0
+
+.xt.lit._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE0_clEv                                                                                             8            0
+
+.xt.lit._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE0_E9_M_invokeERKSt9_Any_data                                              0            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation        108            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE0_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation       108            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerIZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE1_E10_M_managerERSt9_Any_dataRKSE_St18_Manager_operation       108            0
+
+.xt.prop._ZNK6StringneERKS_                                                                                                                                                                                                                                            48            0
+
+.xt.prop._ZNK6StringneEPKc                                                                                                                                                                                                                                             48            0
+
+.xt.prop._ZNK6String10startsWithEPKc                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZNK6String8endsWithEPK19__FlashStringHelper                                                                                                                                                                                                                  48            0
+
+.xt.prop._ZN10MD5Builder3addERK6String                                                                                                                                                                                                                                 48            0
+
+.xt.prop._ZN3UriC2EPK19__FlashStringHelper                                                                                                                                                                                                                             48            0
+
+.xt.prop._ZNSt8functionIFvvEEC2IPS0_vEET_                                                                                                                                                                                                                              60            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE7argNameEi                                                                                                                                                                                      84            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE3argEi                                                                                                                                                                                          84            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3Uri10HTTPMethodSt8functionIFvvEES9_                                                                                                                                                       72            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE2onERK3Uri10HTTPMethodSt8functionIFvvEE                                                                                                                                                          48            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6hasArgERK6String                                                                                                                                                                              120            0
+
+.xt.prop._ZNSt10_List_baseISt5tupleII6StringS1_iEESaIS2_EE8_M_clearEv                                                                                                                                                                                                  72            0
+
+.xt.prop._ZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_                                                                                                         48            0
+
+.xt.prop._ZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE16_setUpdaterErrorEv                                                                                                                                                               60            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE9hasHeaderERK6String                                                                                                                                                                           168            0
+
+.xt.prop._ZNK16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE6headerERK6String                                                                                                                                                                               96            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE18authenticateDigestERK6StringS5_                                                                                                                                                               456            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE12authenticateEPKcS4_                                                                                                                                                                            60            0
+
+.xt.prop._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE1_clEv                                                                                          408            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE1_E9_M_invokeERKSt9_Any_data                                            48            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE4sendEiRK6StringS5_                                                                                                                                                                              48            0
+
+.xt.prop._ZN16esp8266webserver24ESP8266WebServerTemplateI10WiFiServerE15_streamFileCoreEjRK6StringS5_                                                                                                                                                                  84            0
+
+.xt.prop._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE_clEv                                                                                            72            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE_E9_M_invokeERKSt9_Any_data                                             48            0
+
+.xt.prop._ZZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS1_EERK6StringS9_S9_ENKUlvE0_clEv                                                                                           96            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvEZN23esp8266httpupdateserver31ESP8266HTTPUpdateServerTemplateI10WiFiServerE5setupEPN16esp8266webserver24ESP8266WebServerTemplateIS3_EERK6StringSB_SB_EUlvE0_E9_M_invokeERKSt9_Any_data                                            48            0
+
+.xt.lit.0                                                                                                                                                                                                                                                              16            0
+
+.xt.prop._ZN6Stream9readBytesEPhj                                                                                                                                                                                                                                      36            0
+
+.xt.prop.0                                                                                                                                                                                                                                                            348            0
+
+.xt.prop._ZN8ISRTableILi8ELin1EE5arrayE                                                                                                                                                                                                                                12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi7EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi6EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi5EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi4EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi3EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi2EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi1EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZGVN8ISRTableILi8ELi0EE5dummyE                                                                                                                                                                                                                               12            0
+
+.xt.prop._ZN8ISRTableILi8ELi6EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi5EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi4EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi3EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi2EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi1EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZN8ISRTableILi8ELi0EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZTV14SoftwareSerial                                                                                                                                                                                                                                          12            0
+
+.xt.prop._ZN8ISRTableILi8ELi7EE5dummyE                                                                                                                                                                                                                                 12            0
+
+.xt.prop._ZTV7TwoWire                                                                                                                                                                                                                                                  12            0
+
+.xt.prop._ZTV9JSONClass                                                                                                                                                                                                                                                12            0
+
+.xt.prop._ZTV7JSONVar                                                                                                                                                                                                                                                  12            0
+
+.xt.lit._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                                                      8            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                        0            0
+
+.xt.lit._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                                                      0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                        0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                              0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                              0            0
+
+.xt.lit._ZNSt4listISt10shared_ptrI22WiFiEventHandlerOpaqueESaIS2_EE9push_backERKS2_                                                                                                                                                                                     0            0
+
+.xt.lit._ZNSt10_List_baseISt10shared_ptrI22WiFiEventHandlerOpaqueESaIS2_EE8_M_clearEv                                                                                                                                                                                   0            0
+
+.xt.lit._ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE0EEC2IP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS4_LS1_0EE8_DeleterISaIS4_EEES9_EET_T0_T1_                                                                                                                    8            0
+
+.xt.prop._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EE10_M_destroyEv                                                                                                                                                                                          48            0
+
+.xt.prop._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                                                    48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                      48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE14_M_get_deleterERKSt9type_info                                                                                           36            0
+
+.xt.prop._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                                                    48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                      48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                            48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                            48            0
+
+.xt.prop._ZNSt8functionIFvP10_esp_eventEEC2ERKS3_                                                                                                                                                                                                                      48            0
+
+.xt.prop._ZNSt4listISt10shared_ptrI22WiFiEventHandlerOpaqueESaIS2_EE9push_backERKS2_                                                                                                                                                                                   60            0
+
+.xt.prop._ZNSt8functionIFvRK32WiFiEventStationModeDisconnectedEEC2ERKS4_                                                                                                                                                                                               48            0
+
+.xt.prop._ZNSt8functionIFvRK25WiFiEventStationModeGotIPEEC2ERKS4_                                                                                                                                                                                                      48            0
+
+.xt.prop._ZNSt10_List_baseISt10shared_ptrI22WiFiEventHandlerOpaqueESaIS2_EE8_M_clearEv                                                                                                                                                                                 72            0
+
+.xt.prop._ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE0EEC2IP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS4_LS1_0EE8_DeleterISaIS4_EEES9_EET_T0_T1_                                                                                                                  60            0
+
+.xt.prop._ZSt4swapISt9_Any_dataEvRT_S2_                                                                                                                                                                                                                                36            0
+
+.xt.prop._ZTVSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE0EE                                                                                                                                                                                                       12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIP22WiFiEventHandlerOpaqueNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE                                                                                                                         12            0
+
+.xt.lit._ZN10DataSourceD2Ev                                                                                                                                                                                                                                             8            0
+
+.xt.lit._ZN16BufferDataSourceD2Ev                                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZN10DataSourceD0Ev                                                                                                                                                                                                                                             0            0
+
+.xt.lit._ZN16BufferDataSourceD0Ev                                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZN16BufferDataSource10get_bufferEj                                                                                                                                                                                                                             8            0
+
+.xt.lit._ZN16BufferDataSource14release_bufferEPKhj                                                                                                                                                                                                                      8            0
+
+.xt.lit._ZN13ClientContext8_s_ackedEPvP7tcp_pcbt                                                                                                                                                                                                                        0            0
+
+.xt.lit._ZN13ClientContext7_s_recvEPvP7tcp_pcbP4pbufl                                                                                                                                                                                                                   0            0
+
+.xt.lit._ZN13ClientContext12_s_connectedEPvP7tcp_pcbl                                                                                                                                                                                                                   8            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI13ProgmemStreamE14release_bufferEPKhj                                                                                                                                                                                             8            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI6StreamE14release_bufferEPKhj                                                                                                                                                                                                     8            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI13ProgmemStreamE10get_bufferEj                                                                                                                                                                                                    8            0
+
+.xt.lit._ZN13ClientContext8_s_errorEPvl                                                                                                                                                                                                                                 0            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI6StreamE10get_bufferEj                                                                                                                                                                                                            8            0
+
+.xt.lit._ZN13ClientContext7_s_pollEPvP7tcp_pcb                                                                                                                                                                                                                          0            0
+
+.xt.lit._ZN13ClientContext5unrefEv                                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN13ClientContext15wait_until_sentEi                                                                                                                                                                                                                           0            0
+
+.xt.lit._ZN13ClientContext11_write_someEv                                                                                                                                                                                                                               0            0
+
+.xt.lit._ZN13ClientContext18_write_from_sourceEP10DataSource                                                                                                                                                                                                            8            0
+
+.xt.lit._ZN13ClientContext8_consumeEj                                                                                                                                                                                                                                   0            0
+
+.xt.lit._ZN10WiFiClient5flushEv                                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN10WiFiClient4stopEv                                                                                                                                                                                                                                          0            0
+
+.xt.lit._ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev                                                                                                                                                                                                               0            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI13ProgmemStreamED2Ev                                                                                                                                                                                                              0            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI13ProgmemStreamED0Ev                                                                                                                                                                                                              0            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI6StreamED2Ev                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN24BufferedStreamDataSourceI6StreamED0Ev                                                                                                                                                                                                                      0            0
+
+.xt.prop._ZN10DataSourceD2Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN16BufferDataSource9availableEv                                                                                                                                                                                                                             36            0
+
+.xt.prop._ZN16BufferDataSourceD2Ev                                                                                                                                                                                                                                     48            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI13ProgmemStreamE9availableEv                                                                                                                                                                                                    36            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI6StreamE9availableEv                                                                                                                                                                                                            36            0
+
+.xt.prop._ZN10DataSourceD0Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN16BufferDataSourceD0Ev                                                                                                                                                                                                                                     48            0
+
+.xt.prop._ZN16BufferDataSource10get_bufferEj                                                                                                                                                                                                                           60            0
+
+.xt.prop._ZN16BufferDataSource14release_bufferEPKhj                                                                                                                                                                                                                    60            0
+
+.xt.prop._ZN13ClientContext8_s_ackedEPvP7tcp_pcbt                                                                                                                                                                                                                      60            0
+
+.xt.prop._ZN13ClientContext7_s_recvEPvP7tcp_pcbP4pbufl                                                                                                                                                                                                                144            0
+
+.xt.prop._ZN13ClientContext12_s_connectedEPvP7tcp_pcbl                                                                                                                                                                                                                 72            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI13ProgmemStreamE14release_bufferEPKhj                                                                                                                                                                                           96            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI6StreamE14release_bufferEPKhj                                                                                                                                                                                                   96            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI13ProgmemStreamE10get_bufferEj                                                                                                                                                                                                 204            0
+
+.xt.prop._ZN13ClientContext8_s_errorEPvl                                                                                                                                                                                                                               72            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI6StreamE10get_bufferEj                                                                                                                                                                                                         192            0
+
+.xt.prop._ZN13ClientContext7_s_pollEPvP7tcp_pcb                                                                                                                                                                                                                        60            0
+
+.xt.prop._ZN13ClientContext5unrefEv                                                                                                                                                                                                                                    96            0
+
+.xt.prop._ZN13ClientContext15wait_until_sentEi                                                                                                                                                                                                                        120            0
+
+.xt.prop._ZN13ClientContext11_write_someEv                                                                                                                                                                                                                            204            0
+
+.xt.prop._ZN13ClientContext18_write_from_sourceEP10DataSource                                                                                                                                                                                                         264            0
+
+.xt.prop._ZN13ClientContext8_consumeEj                                                                                                                                                                                                                                 96            0
+
+.xt.prop._ZN10WiFiClient5flushEv                                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN10WiFiClient4stopEv                                                                                                                                                                                                                                        48            0
+
+.xt.prop._ZNSt10unique_ptrIA_hSt14default_deleteIS0_EED2Ev                                                                                                                                                                                                             60            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI13ProgmemStreamED2Ev                                                                                                                                                                                                            48            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI13ProgmemStreamED0Ev                                                                                                                                                                                                            48            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI6StreamED2Ev                                                                                                                                                                                                                    48            0
+
+.xt.prop._ZN24BufferedStreamDataSourceI6StreamED0Ev                                                                                                                                                                                                                    48            0
+
+.xt.prop._ZTV10DataSource                                                                                                                                                                                                                                              12            0
+
+.xt.prop._ZTV16BufferDataSource                                                                                                                                                                                                                                        12            0
+
+.xt.prop._ZTV24BufferedStreamDataSourceI6StreamE                                                                                                                                                                                                                       12            0
+
+.xt.prop._ZTV24BufferedStreamDataSourceI13ProgmemStreamE                                                                                                                                                                                                               12            0
+
+.xt.prop._ZTV10WiFiClient                                                                                                                                                                                                                                              12            0
+
+.xt.lit._ZN10WiFiServerD2Ev                                                                                                                                                                                                                                             0            0
+
+.xt.lit._ZN10WiFiServerD0Ev                                                                                                                                                                                                                                             0            0
+
+.xt.prop._ZN5Print5flushEv                                                                                                                                                                                                                                             36            0
+
+.xt.prop._ZN10WiFiServerD2Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN10WiFiServerD0Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZTV10WiFiServer                                                                                                                                                                                                                                              12            0
+
+.xt.lit._ZN3UDPD2Ev                                                                                                                                                                                                                                                     8            0
+
+.xt.lit._ZN3UDPD0Ev                                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN10UdpContext7_s_recvEPvP7udp_pcbP4pbufPK8ip4_addrt                                                                                                                                                                                                           8            0
+
+.xt.lit._ZN10UdpContextC2Ev                                                                                                                                                                                                                                             0            0
+
+.xt.lit._ZN10UdpContext5unrefEv                                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN10UdpContext4nextEv                                                                                                                                                                                                                                          8            0
+
+.xt.prop._ZN3UDPD2Ev                                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN7WiFiUDP4readEPcj                                                                                                                                                                                                                                          36            0
+
+.xt.prop._ZN3UDPD0Ev                                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN10UdpContext7_s_recvEPvP7udp_pcbP4pbufPK8ip4_addrt                                                                                                                                                                                                        168            0
+
+.xt.prop._ZN10UdpContextC2Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN10UdpContext5unrefEv                                                                                                                                                                                                                                       96            0
+
+.xt.prop._ZN10UdpContext4nextEv                                                                                                                                                                                                                                       264            0
+
+.xt.prop._ZTV3UDP                                                                                                                                                                                                                                                      12            0
+
+.xt.prop._ZTV7WiFiUDP                                                                                                                                                                                                                                                  12            0
+
+.xt.lit._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E                                                                                        0            0
+
+.xt.lit._ZNSt12__shared_ptrI22WiFiEventHandlerOpaqueLN9__gnu_cxx12_Lock_policyE0EEaSEOS3_                                                                                                                                                                               0            0
+
+.xt.prop._ZN7esp826625AddressListImplementation19AddressListIteratorppEv                                                                                                                                                                                               84            0
+
+.xt.prop._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EE8_M_eraseEPSt13_Rb_tree_nodeIS4_E                                                                                      72            0
+
+.xt.prop._ZNSt12__shared_ptrI22WiFiEventHandlerOpaqueLN9__gnu_cxx12_Lock_policyE0EEaSEOS3_                                                                                                                                                                             48            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponderE                                                                                                                                                                                                             12            0
+
+.xt.lit._ZNKSt8functionIFvRKN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfoENS2_10AnswerTypeEbEEclES5_S6_b                                                                                                                                                0            0
+
+.xt.lit._ZNKSt8functionIFvPKcbEEclES1_b                                                                                                                                                                                                                                 0            0
+
+.xt.lit._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EED2Ev                                                                                                                     0            0
+
+.xt.lit.12                                                                                                                                                                                                                                                              0            0
+
+.xt.lit._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EE13_Rb_tree_implISB_Lb1EEC2Ev                                                                                             0            0
+
+.xt.prop._ZN10UdpContext5flushEv                                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZNKSt8functionIFvRKN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfoENS2_10AnswerTypeEbEEclES5_S6_b                                                                                                                                              60            0
+
+.xt.prop._ZNKSt8functionIFvPKcbEEclES1_b                                                                                                                                                                                                                               60            0
+
+.xt.prop._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EED2Ev                                                                                                                   48            0
+
+.xt.prop.12                                                                                                                                                                                                                                                            96            0
+
+.xt.prop._ZNSt8_Rb_treeIPKcSt4pairIKS1_S1_ESt10_Select1stIS4_EN7esp826618MDNSImplementation13MDNSResponder15MDNSServiceInfo10CompareKeyESaIS4_EE13_Rb_tree_implISB_Lb1EEC2Ev                                                                                           48            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIMN7esp826618MDNSImplementation13MDNSResponderEFbvEEPS5_EEE10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation                                                                                       0            0
+
+.xt.lit._ZNKSt8functionIFvPKvEEclES1_                                                                                                                                                                                                                                   0            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIMN7esp826618MDNSImplementation13MDNSResponderEFbvEEPS5_EEE10_M_managerERSt9_Any_dataRKSD_St18_Manager_operation                                                                                    108            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvESt5_BindIFSt7_Mem_fnIMN7esp826618MDNSImplementation13MDNSResponderEFbvEEPS5_EEE9_M_invokeERKSt9_Any_data                                                                                                                         48            0
+
+.xt.prop._ZNKSt8functionIFvPKvEEclES1_                                                                                                                                                                                                                                 60            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder16stcMDNS_RRAnswerE                                                                                                                                                                                           12            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder17stcMDNS_RRAnswerAE                                                                                                                                                                                          12            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder19stcMDNS_RRAnswerPTRE                                                                                                                                                                                        12            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder19stcMDNS_RRAnswerTXTE                                                                                                                                                                                        12            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder19stcMDNS_RRAnswerSRVE                                                                                                                                                                                        12            0
+
+.xt.prop._ZTVN7esp826618MDNSImplementation13MDNSResponder23stcMDNS_RRAnswerGenericE                                                                                                                                                                                    12            0
+
+.xt.lit._ZN10UdpContext6appendEPKcj                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN10UdpContext4sendEPK8ip4_addrt                                                                                                                                                                                                                               8            0
+
+.xt.prop._ZN10UdpContext6appendEPKcj                                                                                                                                                                                                                                  228            0
+
+.xt.prop._ZN10UdpContext4sendEPK8ip4_addrt                                                                                                                                                                                                                            168            0
+
+.xt.lit._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM15ArduinoOTAClassFvvEEPS3_EEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                   0            0
+
+.xt.lit._ZN10MD5Builder3addEPKc                                                                                                                                                                                                                                         8            0
+
+.xt.lit._ZN10UdpContext6listenERK9IPAddresst                                                                                                                                                                                                                            0            0
+
+.xt.lit._ZN10UdpContext4readEv                                                                                                                                                                                                                                          0            0
+
+.xt.lit._ZNK10UdpContext4peekEv                                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZNKSt8functionIFv11ota_error_tEEclES0_                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZNKSt8functionIFvjjEEclEjj                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZNSt8functionIFvvEEaSIRS1_EENSt9enable_ifIXsrSt5__or_IISt7is_voidIvESt14is_convertibleIDTclcl18__callable_functorcl7declvalIRT_EEEEEvEEE5valueES3_E4typeEOS9_                                                                                                  0            0
+
+.xt.prop._ZNSt14_Function_base13_Base_managerISt5_BindIFSt7_Mem_fnIM15ArduinoOTAClassFvvEEPS3_EEE10_M_managerERSt9_Any_dataRKSB_St18_Manager_operation                                                                                                                108            0
+
+.xt.prop._ZNSt17_Function_handlerIFvvESt5_BindIFSt7_Mem_fnIM15ArduinoOTAClassFvvEEPS3_EEE9_M_invokeERKSt9_Any_data                                                                                                                                                     48            0
+
+.xt.prop._ZN10MD5Builder3addEPKc                                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN10UdpContext6listenERK9IPAddresst                                                                                                                                                                                                                          48            0
+
+.xt.prop._ZN10UdpContext4readEv                                                                                                                                                                                                                                        84            0
+
+.xt.prop._ZNK10UdpContext4peekEv                                                                                                                                                                                                                                       72            0
+
+.xt.prop._ZNKSt8functionIFv11ota_error_tEEclES0_                                                                                                                                                                                                                       60            0
+
+.xt.prop._ZNKSt8functionIFvjjEEclEjj                                                                                                                                                                                                                                   60            0
+
+.xt.prop._ZNSt8functionIFvvEEaSIRS1_EENSt9enable_ifIXsrSt5__or_IISt7is_voidIvESt14is_convertibleIDTclcl18__callable_functorcl7declvalIRT_EEEEEvEEE5valueES3_E4typeEOS9_                                                                                                60            0
+
+.xt.lit._ZN2fs8FileImplD2Ev                                                                                                                                                                                                                                             8            0
+
+.xt.lit._ZN2fs7DirImplD2Ev                                                                                                                                                                                                                                              8            0
+
+.xt.lit._ZN2fs6FSImplD2Ev                                                                                                                                                                                                                                               8            0
+
+.xt.lit._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                       0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED2Ev                                                                                                              0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                                        0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED2Ev                                                                                                             0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                                       0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                     0            0
+
+.xt.lit._ZN2fs8FileImplD0Ev                                                                                                                                                                                                                                             0            0
+
+.xt.lit._ZN2fs7DirImplD0Ev                                                                                                                                                                                                                                              0            0
+
+.xt.lit._ZN2fs6FSImplD0Ev                                                                                                                                                                                                                                               0            0
+
+.xt.lit._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                       0            0
+
+.xt.lit._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EE10_M_destroyEv                                                                                                                                                             0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                     0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                                       0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                                             0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED0Ev                                                                                                             0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                                        0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                                              0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED0Ev                                                                                                              0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_destroyEv                                                                                                    0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                                              0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_destroyEv                                                                                                   0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                                             0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE10_M_destroyEv                                                                                                                                                           0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImplD2Ev                                                                                                                                                                                                                            8            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImplD0Ev                                                                                                                                                                                                                            0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl3endEv                                                                                                                                                                                                                          0            0
+
+.xt.lit._ZNK13littlefs_impl16LittleFSFileImpl4nameEv                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl12getLastWriteEv                                                                                                                                                                                                            0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl15getCreationTimeEv                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl6rewindEv                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN2fs2FS14_defaultTimeCBEv                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl9setConfigERKN2fs8FSConfigE                                                                                                                                                                                                     8            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl6existsEPKc                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl6renameEPKcS2_                                                                                                                                                                                                                  0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl6removeEPKc                                                                                                                                                                                                                     8            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl5mkdirEPKc                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl4infoERN2fs6FSInfoE                                                                                                                                                                                                             0            0
+
+.xt.lit._ZNK13littlefs_impl16LittleFSFileImpl6isFileEv                                                                                                                                                                                                                  0            0
+
+.xt.lit._ZNK13littlefs_impl16LittleFSFileImpl11isDirectoryEv                                                                                                                                                                                                            0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl5writeEPKhj                                                                                                                                                                                                                 0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl4readEPhj                                                                                                                                                                                                                   0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl5flushEv                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl4seekEjN2fs8SeekModeE                                                                                                                                                                                                       0            0
+
+.xt.lit._ZNK13littlefs_impl16LittleFSFileImpl8positionEv                                                                                                                                                                                                                0            0
+
+.xt.lit._ZNK13littlefs_impl16LittleFSFileImpl4sizeEv                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl8truncateEj                                                                                                                                                                                                                 0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImpl5closeEv                                                                                                                                                                                                                    0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE10_M_disposeEv                                                                                                                                                           0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_disposeEv                                                                                                   0            0
+
+.xt.lit._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_disposeEv                                                                                                    0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl4nextEv                                                                                                                                                                                                                      8            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl9_tryMountEv                                                                                                                                                                                                                    8            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl5beginEv                                                                                                                                                                                                                        0            0
+
+.xt.lit._ZN13littlefs_impl12LittleFSImpl6formatEv                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl9_getAttr4Ec                                                                                                                                                                                                                 8            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl8fileTimeEv                                                                                                                                                                                                                  0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl16fileCreationTimeEv                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImplD2Ev                                                                                                                                                                                                                        8            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImplD0Ev                                                                                                                                                                                                                        0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImplD2Ev                                                                                                                                                                                                                         8            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImplD0Ev                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImpl8openFileEN2fs8OpenModeENS1_10AccessModeE                                                                                                                                                                                    0            0
+
+.xt.lit._ZNSt12__shared_ptrIcLN9__gnu_cxx12_Lock_policyE0EEaSEOS2_                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN13littlefs_impl16LittleFSFileImplC2EPNS_12LittleFSImplEPKcSt10shared_ptrI8lfs_fileEil                                                                                                                                                                        8            0
+
+.xt.lit._ZN13littlefs_impl15LittleFSDirImplC2ERK6StringPNS_12LittleFSImplESt10shared_ptrI7lfs_dirEPKc                                                                                                                                                                   0            0
+
+.xt.prop._ZN2fs8FileImplD2Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN2fs8FileImpl15setTimeCallbackEPFlvE                                                                                                                                                                                                                        36            0
+
+.xt.prop._ZN2fs8FileImpl12getLastWriteEv                                                                                                                                                                                                                               36            0
+
+.xt.prop._ZN2fs8FileImpl15getCreationTimeEv                                                                                                                                                                                                                            36            0
+
+.xt.prop._ZN2fs7DirImplD2Ev                                                                                                                                                                                                                                            48            0
+
+.xt.prop._ZN2fs7DirImpl8fileTimeEv                                                                                                                                                                                                                                     36            0
+
+.xt.prop._ZN2fs7DirImpl16fileCreationTimeEv                                                                                                                                                                                                                            36            0
+
+.xt.prop._ZN2fs7DirImpl15setTimeCallbackEPFlvE                                                                                                                                                                                                                         36            0
+
+.xt.prop._ZN2fs6FSImplD2Ev                                                                                                                                                                                                                                             48            0
+
+.xt.prop._ZN2fs6FSImpl2gcEv                                                                                                                                                                                                                                            36            0
+
+.xt.prop._ZN2fs6FSImpl5checkEv                                                                                                                                                                                                                                         36            0
+
+.xt.prop._ZN2fs6FSImpl15setTimeCallbackEPFlvE                                                                                                                                                                                                                          36            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl6info64ERN2fs8FSInfo64E                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl5rmdirEPKc                                                                                                                                                                                                                    36            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl8fullNameEv                                                                                                                                                                                                              60            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl8fileNameEv                                                                                                                                                                                                                36            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl8fileSizeEv                                                                                                                                                                                                                48            0
+
+.xt.prop._ZNK13littlefs_impl15LittleFSDirImpl6isFileEv                                                                                                                                                                                                                 48            0
+
+.xt.prop._ZNK13littlefs_impl15LittleFSDirImpl11isDirectoryEv                                                                                                                                                                                                           48            0
+
+.xt.prop._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                     48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED2Ev                                                                                                            48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE14_M_get_deleterERKSt9type_info                                                                                 36            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                                      48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE14_M_get_deleterERKSt9type_info                                                                                                           36            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED2Ev                                                                                                           48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE14_M_get_deleterERKSt9type_info                                                                                36            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED2Ev                                                                                                                                     48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE14_M_get_deleterERKSt9type_info                                                                                                          36            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EED2Ev                                                                                                                                                                   48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE14_M_get_deleterERKSt9type_info                                                                                                                                        36            0
+
+.xt.prop._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EE10_M_disposeEv                                                                                                                                                           48            0
+
+.xt.prop._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EE14_M_get_deleterERKSt9type_info                                                                                                                                          36            0
+
+.xt.prop._ZN2fs8FileImplD0Ev                                                                                                                                                                                                                                           48            0
+
+.xt.prop._ZN2fs7DirImplD0Ev                                                                                                                                                                                                                                            48            0
+
+.xt.prop._ZN2fs6FSImplD0Ev                                                                                                                                                                                                                                             48            0
+
+.xt.prop._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                     48            0
+
+.xt.prop._ZNSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EE10_M_destroyEv                                                                                                                                                           60            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EED0Ev                                                                                                                                                                   48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                                     48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                                           48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED0Ev                                                                                                           48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EED0Ev                                                                                                                                      48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_disposeEv                                                                                                                            48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EED0Ev                                                                                                            48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_destroyEv                                                                                                  48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                                            48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_destroyEv                                                                                                 48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE10_M_destroyEv                                                                                                                           48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE10_M_destroyEv                                                                                                                                                         48            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImplD2Ev                                                                                                                                                                                                                          60            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImplD0Ev                                                                                                                                                                                                                          48            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl3endEv                                                                                                                                                                                                                        60            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl4nameEv                                                                                                                                                                                                                  72            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl12getLastWriteEv                                                                                                                                                                                                         132            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl15getCreationTimeEv                                                                                                                                                                                                      132            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl6rewindEv                                                                                                                                                                                                                  48            0
+
+.xt.prop._ZN2fs2FS14_defaultTimeCBEv                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl9setConfigERKN2fs8FSConfigE                                                                                                                                                                                                   60            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl6existsEPKc                                                                                                                                                                                                                   84            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl6renameEPKcS2_                                                                                                                                                                                                                84            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl6removeEPKc                                                                                                                                                                                                                  156            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl5mkdirEPKc                                                                                                                                                                                                                    84            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl4infoERN2fs6FSInfoE                                                                                                                                                                                                           60            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl6isFileEv                                                                                                                                                                                                               120            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl11isDirectoryEv                                                                                                                                                                                                          72            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl5writeEPKhj                                                                                                                                                                                                               60            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl4readEPhj                                                                                                                                                                                                                 96            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl5flushEv                                                                                                                                                                                                                  60            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl4seekEjN2fs8SeekModeE                                                                                                                                                                                                    144            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl8positionEv                                                                                                                                                                                                              60            0
+
+.xt.prop._ZNK13littlefs_impl16LittleFSFileImpl4sizeEv                                                                                                                                                                                                                  60            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl8truncateEj                                                                                                                                                                                                               60            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImpl5closeEv                                                                                                                                                                                                                 120            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE10_M_disposeEv                                                                                                                                                         60            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_disposeEv                                                                                                 48            0
+
+.xt.prop._ZNSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE10_M_disposeEv                                                                                                  48            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl4nextEv                                                                                                                                                                                                                   156            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl9_tryMountEv                                                                                                                                                                                                                  72            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl5beginEv                                                                                                                                                                                                                      84            0
+
+.xt.prop._ZN13littlefs_impl12LittleFSImpl6formatEv                                                                                                                                                                                                                     72            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl9_getAttr4Ec                                                                                                                                                                                                              156            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl8fileTimeEv                                                                                                                                                                                                                48            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl16fileCreationTimeEv                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImplD2Ev                                                                                                                                                                                                                      60            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImplD0Ev                                                                                                                                                                                                                      48            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImplD2Ev                                                                                                                                                                                                                       60            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImplD0Ev                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImpl8openFileEN2fs8OpenModeENS1_10AccessModeE                                                                                                                                                                                 168            0
+
+.xt.prop._ZNSt14__shared_countILN9__gnu_cxx12_Lock_policyE0EEC2ERKS2_                                                                                                                                                                                                  48            0
+
+.xt.prop._ZNSt12__shared_ptrIcLN9__gnu_cxx12_Lock_policyE0EEaSEOS2_                                                                                                                                                                                                    48            0
+
+.xt.prop._ZN13littlefs_impl16LittleFSFileImplC2EPNS_12LittleFSImplEPKcSt10shared_ptrI8lfs_fileEil                                                                                                                                                                      60            0
+
+.xt.prop._ZN13littlefs_impl15LittleFSDirImplC2ERK6StringPNS_12LittleFSImplESt10shared_ptrI7lfs_dirEPKc                                                                                                                                                                 72            0
+
+.xt.prop._ZTVN2fs8FileImplE                                                                                                                                                                                                                                            12            0
+
+.xt.prop._ZTVN2fs7DirImplE                                                                                                                                                                                                                                             12            0
+
+.xt.prop._ZTVN2fs6FSImplE                                                                                                                                                                                                                                              12            0
+
+.xt.prop._ZTVN13littlefs_impl16LittleFSFileImplE                                                                                                                                                                                                                       12            0
+
+.xt.prop._ZTVN13littlefs_impl15LittleFSDirImplE                                                                                                                                                                                                                        12            0
+
+.xt.prop._ZTVN13littlefs_impl12LittleFSImplE                                                                                                                                                                                                                           12            0
+
+.xt.prop._ZTVSt15_Sp_counted_ptrIPN13littlefs_impl12LittleFSImplELN9__gnu_cxx12_Lock_policyE0EE                                                                                                                                                                        12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIPcSt14default_deleteIA_cESaIiELN9__gnu_cxx12_Lock_policyE0EE                                                                                                                                                                      12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIP8lfs_fileNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE                                                                                                                                        12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIPN13littlefs_impl16LittleFSFileImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE                                                                                                              12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIP7lfs_dirNSt12__shared_ptrIS0_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS0_EEES7_LS4_0EE                                                                                                                                         12            0
+
+.xt.prop._ZTVSt19_Sp_counted_deleterIPN13littlefs_impl15LittleFSDirImplENSt12__shared_ptrIS1_LN9__gnu_cxx12_Lock_policyE0EE8_DeleterISaIS1_EEES8_LS5_0EE                                                                                                               12            0
+
+.xt.lit._ZN2fs4FileC2ESt10shared_ptrINS_8FileImplEEPNS_2FSE                                                                                                                                                                                                             0            0
+
+.xt.lit._ZN2fs4File9readBytesEPcj                                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZN2fs4FileC2EOS0_                                                                                                                                                                                                                                              0            0
+
+.xt.prop._ZN2fs4FileC2ESt10shared_ptrINS_8FileImplEEPNS_2FSE                                                                                                                                                                                                           60            0
+
+.xt.prop._ZN2fs4File9readBytesEPcj                                                                                                                                                                                                                                     48            0
+
+.xt.prop._ZN2fs4FileC2EOS0_                                                                                                                                                                                                                                            48            0
+
+.xt.prop._ZTVN2fs4FileE                                                                                                                                                                                                                                                12            0
+
+.xt.lit._ZN14HardwareSerialD2Ev                                                                                                                                                                                                                                         8            0
+
+.xt.lit._ZN14HardwareSerialD0Ev                                                                                                                                                                                                                                         0            0
+
+.xt.lit._ZN14HardwareSerial4peekEv                                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN14HardwareSerial4readEv                                                                                                                                                                                                                                      0            0
+
+.xt.lit._ZN14HardwareSerial5writeEh                                                                                                                                                                                                                                     0            0
+
+.xt.lit._ZN14HardwareSerial5writeEPKhj                                                                                                                                                                                                                                  0            0
+
+.xt.prop._ZN14HardwareSerialD2Ev                                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN14HardwareSerial9readBytesEPhj                                                                                                                                                                                                                             36            0
+
+.xt.prop._ZN14HardwareSerialD0Ev                                                                                                                                                                                                                                       48            0
+
+.xt.prop._ZN14HardwareSerial4peekEv                                                                                                                                                                                                                                    48            0
+
+.xt.prop._ZN14HardwareSerial4readEv                                                                                                                                                                                                                                    48            0
+
+.xt.prop._ZN14HardwareSerial5writeEh                                                                                                                                                                                                                                   48            0
+
+.xt.prop._ZN14HardwareSerial5writeEPKhj                                                                                                                                                                                                                                48            0
+
+.xt.prop.6                                                                                                                                                                                                                                                             72            0
+
+.xt.prop._ZTV14HardwareSerial                                                                                                                                                                                                                                          12            0
+
+.xt.prop._ZTV9IPAddress                                                                                                                                                                                                                                                12            0
+
+.xt.lit._ZN5Print5writeEPKc                                                                                                                                                                                                                                             8            0
+
+.xt.prop._ZN5Print5writeEPKc                                                                                                                                                                                                                                           60            0
+
+.xt.prop._ZN5Print5writeEc                                                                                                                                                                                                                                             36            0
+
+.xt.lit._ZNKSt8functionIFbvEEclEv                                                                                                                                                                                                                                       0            0
+
+.xt.lit._ZNSt8functionIFbvEEaSERKS1_                                                                                                                                                                                                                                    0            0
+
+.xt.lit.5                                                                                                                                                                                                                                                               8            0
+
+.xt.prop._ZNKSt8functionIFbvEEclEv                                                                                                                                                                                                                                     60            0
+
+.xt.prop._ZNSt8functionIFbvEEaSERKS1_                                                                                                                                                                                                                                  60            0
+
+.xt.prop.5                                                                                                                                                                                                                                                            108            0
+
+.xt.prop._ZTV12StreamString                                                                                                                                                                                                                                            12            0
+
+.xt.prop._ZNK6String3lenEv                                                                                                                                                                                                                                             60            0
+
+.xt.prop._ZN6String6setLenEi                                                                                                                                                                                                                                           60            0
+
+.xt.lit._ZN3Twi18WAIT_CLOCK_STRETCHEv                                                                                                                                                                                                                                   8            0
+
+.xt.prop._ZN3Twi18WAIT_CLOCK_STRETCHEv                                                                                                                                                                                                                                204            0
+
+.xt.lit.uart_rx_available_unsafe                                                                                                                                                                                                                                        8            0
+
+.xt.lit.1                                                                                                                                                                                                                                                               8            0
+
+.xt.lit.uart_tx_fifo_available                                                                                                                                                                                                                                          0            0
+
+.xt.prop.uart_rx_buffer_available_unsafe                                                                                                                                                                                                                               48            0
+
+.xt.prop.uart_rx_available_unsafe                                                                                                                                                                                                                                      48            0
+
+.xt.prop.1                                                                                                                                                                                                                                                             96            0
+
+.xt.prop.uart_tx_fifo_available                                                                                                                                                                                                                                        48            0
+
+.debug_frame                                                                                                                                                                                                                                                        22928            0
+
+.debug_info                                                                                                                                                                                                                                                        317732            0
+
+.debug_abbrev                                                                                                                                                                                                                                                       60951            0
+
+.debug_loc                                                                                                                                                                                                                                                         138597            0
+
+.debug_aranges                                                                                                                                                                                                                                                       7400            0
+
+.debug_ranges                                                                                                                                                                                                                                                        7536            0
+
+.debug_line                                                                                                                                                                                                                                                        153590            0
+
+.debug_str                                                                                                                                                                                                                                                          67414            0
+
+Total                                                                                                                                                                                                                                                             1473801
+========================= [SUCCESS] Took 16.22 seconds =========================
+
+Environment    Status    Duration
+-------------  --------  ------------
+nodemcuv2      SUCCESS   00:00:16.223
+d1_mini        IGNORED
+========================= 1 succeeded in 00:00:16.223 =========================
