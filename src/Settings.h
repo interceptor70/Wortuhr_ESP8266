@@ -69,7 +69,7 @@ public:
         uint8_t networkDmxProtocol;
     } mySettings;
 
-    void saveToEEPROM();
+    bool saveToEEPROM();
 
 private:
     void resetToDefault();

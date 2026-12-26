@@ -97,8 +97,8 @@
 
 #if defined(FRONTCOVER_DE_DE) || defined(FRONTCOVER_DE_SW) || defined(FRONTCOVER_DE_BA) || defined(FRONTCOVER_DE_SA)
 
-#define DE_VOR				matrix[3] |= 0b1110000000000000
-#define DE_NACH				matrix[3] |= 0b0000000111100000
+#define DE_VOR				matrix[3] |= 0b0000001110000000
+#define DE_NACH				matrix[3] |= 0b0011110000000000
 #define DE_ESIST			matrix[0] |= 0b1101110000000000
 #define DE_UHR				matrix[9] |= 0b0000000011100000
 #define DE_AM				matrix[5] |= 0b0000011000000000
@@ -111,19 +111,19 @@
 #define DE_HALB				matrix[4] |= 0b1111000000000000
 #define DE_DREIVIERTEL		matrix[2] |= 0b1111111111100000
 
-#define DE_H_EIN			matrix[5] |= 0b1110000000000000
-#define DE_H_EINS			matrix[5] |= 0b1111000000000000
-#define DE_H_ZWEI			matrix[5] |= 0b0000000111100000
-#define DE_H_DREI			matrix[6] |= 0b1111000000000000
-#define DE_H_VIER			matrix[6] |= 0b0000000111100000
-#define DE_H_FUENF			matrix[4] |= 0b0000000111100000
-#define DE_H_SECHS			matrix[7] |= 0b1111100000000000
-#define DE_H_SIEBEN			matrix[8] |= 0b1111110000000000
-#define DE_H_ACHT			matrix[7] |= 0b0000000111100000
-#define DE_H_NEUN			matrix[9] |= 0b0001111000000000
-#define DE_H_ZEHN			matrix[9] |= 0b1111000000000000
-#define DE_H_ELF			matrix[4] |= 0b0000011100000000
-#define DE_H_ZWOELF			matrix[8] |= 0b0000001111100000
+#define DE_H_EIN			matrix[5] |= 0b0011100000000000
+#define DE_H_EINS			matrix[5] |= 0b0011110000000000
+#define DE_H_ZWEI			matrix[5] |= 0b1111000000000000
+#define DE_H_DREI			matrix[6] |= 0b0111100000000000
+#define DE_H_VIER			matrix[7] |= 0b0000000111100000
+#define DE_H_FUENF			matrix[6] |= 0b0000000111100000
+#define DE_H_SECHS			matrix[9] |= 0b0111110000000000
+#define DE_H_SIEBEN			matrix[5] |= 0b0000011111100000
+#define DE_H_ACHT			matrix[8] |= 0b0111100000000000
+#define DE_H_NEUN			matrix[7] |= 0b0001111000000000
+#define DE_H_ZEHN			matrix[8] |= 0b0000011110000000
+#define DE_H_ELF			matrix[7] |= 0b1110000000000000
+#define DE_H_ZWOELF			matrix[4] |= 0b0000011111000000
 
 #endif
 

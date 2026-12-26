@@ -74,6 +74,14 @@ sub Wortuhr_Set($@) {
     my @mode_numbers = (0..18, 20);
     my %mode_values;
     @mode_values{@mode_names} = @mode_numbers;
+    my %transition_values = (
+        NORMAL => 0, FARBENMEER => 1, HOCH => 2, RUNTER => 3, LINKS => 4, RECHTS => 5,
+        LINKSUNTEN => 6, RECHTSUNTEN => 7, MITTE => 8, FADE => 9, MATRIX => 10,
+        SPIRALELINKS => 11, SPIRALERECHTS => 12, ZEILENWEISE => 13, REGENBOGEN => 14,
+        MITTELINKSHERUM => 15, QUADRATE => 16, KREISE => 17, SNAKE => 18,
+        ALLE_NACHEINANDER => 20, ZUFALL => 21
+    );
+    $transition_values{"$_"} = $_ for (0..18, 20, 21);
     my @setting_choices = (
         [Alarm1 => "a1"], [Alarm1Zeit => "a1t"],
         [Alarm1Sonntag => "a1w1"], [Alarm1Montag => "a1w2"], [Alarm1Dienstag => "a1w3"],
@@ -115,7 +123,7 @@ sub Wortuhr_Set($@) {
         Helligkeit => "slider,0,1,100", ABC => "on,off", Hauptfarbe => "slider,0,1,24", Minutenfarbe => "slider,0,1,24",
         Hauptfarbwechsel => "select,0,1,2,3", Minutenfarbwechsel => "select,0,1,2,3,4",
         HintergrundfarbenModus => "select,0,1,2", HintergrundfarbeHex => "colorpicker,RGB",
-        Transition => "select,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,20,21",
+        Transition => "select,normal,farbenmeer,hoch,runter,links,rechts,linksunten,rechtsunten,mitte,fade,matrix,spiralelinks,spiralerechts,zeilenweise,regenbogen,mittelinksherum,quadrate,kreise,snake,alle_nacheinander,zufall",
         NachtAus => "time", TagEin => "time", EsIst => "on,off",
         timeserver => "textField", systemname => "textField", OpenWeatherApiKey => "textField",
         OpenWeatherStadt => "textField", StandortHoehe => "textField", Latitude => "textField",
@@ -150,7 +158,7 @@ sub Wortuhr_Set($@) {
                           " EventPreset:" . (@event_names ? join(",", @event_names) : "Neujahr,Weihnachten,Geburtstag") .
                           " Animation:" . $animations .
                           " AudioPreset:" . join(",", @audio_options);
-    my $set_list = "Muell_erledigt:noArg Kalender_Update:noArg testReminder:noArg " .
+    my $set_list = "Muell_erledigt:noArg Kalender_Update:noArg testReminder:noArg TransitionTest:noArg " .
                    "current_mode:select," . join(",", @mode_numbers) . " " .
                    "Nachricht Event Einstellung " . $setting_set_list . " " .
                    $preset_defaults . " " .
@@ -226,6 +234,9 @@ sub Wortuhr_Set($@) {
         my $sound = defined($args[1]) ? ($args[1] =~ /^(?:1|on)$/i ? 1 : 0) : 0;
         Wortuhr_SendRequest($ip, "control", [[mode => $mode], [sound => $sound]], $hash);
     }
+    elsif ($cmd eq "TransitionTest") {
+        Wortuhr_SendRequest($ip, "control", [[mode => 0], [sound => 0]], $hash);
+    }
     elsif ($cmd =~ /^(?:Einstellungen|Einstellung)$/) {
         my @setting_args = map { split(/,/, $_, -1) } @args;
         return "Einstellung erwartet Name/Wert-Paare" if (!@setting_args || @setting_args % 2);
@@ -235,6 +246,11 @@ sub Wortuhr_Set($@) {
             my ($name, $value) = splice(@setting_args, 0, 2);
             return "Unbekannte Einstellung $name" if (!exists $setting_key_lookup{$name});
             my $key = $setting_key_lookup{$name};
+            if ($key eq "tr") {
+                my $transition = $transition_values{uc($value)};
+                return "$name erwartet einen bekannten Transition-Effekt" if (!defined($transition));
+                $value = $transition;
+            }
             if ($key eq "sprech") {
                 return "$name erwartet Hans oder Vicki" if ($value !~ /^(?:Hans|Vicki)$/i);
                 $value = $value =~ /^Vicki$/i ? 1 : 0;
@@ -264,6 +280,11 @@ sub Wortuhr_Set($@) {
         if ($key eq "amct") {
             return "$cmd muss mindestens 2 Minuten betragen" if ($args[0] !~ /^\d+$/ || $args[0] < 2);
             @params = ([mc => 1], [amct => $args[0]]);
+        }
+        elsif ($key eq "tr") {
+            my $transition = $transition_values{uc($args[0])};
+            return "$cmd erwartet einen bekannten Transition-Effekt" if (!defined($transition));
+            @params = ([tr => $transition]);
         }
         elsif ($key =~ /^a[12]w([1-7])$/) {
             my $weekday_value = 1 << $1;
@@ -570,8 +591,7 @@ sub Wortuhr_AudioFileNames($) {
     if ($INC{"98_Wortuhr.pm"}) {
         my $module_dir = $INC{"98_Wortuhr.pm"};
         $module_dir =~ s{[\\/][^\\/]+$}{};
-        push @dirs, "$module_dir/../../Sounds/mp3";
-        push @dirs, "$module_dir/Sounds/mp3";
+        push @dirs, "$module_dir/../Sounds/mp3";
     }
 
     for my $dir (@dirs) {

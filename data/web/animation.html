@@ -127,11 +127,12 @@ var mycopyFrame = {"Delay" : 100,
   "Zeile_6" : [],
   "Zeile_7" : [],
   "Zeile_8" : [],
-  "Zeile_9" : []
+  "Zeile_9" : [],
+  "Zeile_10" : []
  };
   
 // Aufbau Matrix
- for ( y = 0;y < 10;y++)
+ for ( y = 0;y < 11;y++)
  {
    var template = $("#pixelTemplate").clone();
    template.attr("id", "pixel_group_" + y);
@@ -249,7 +250,7 @@ $("#bn").click(function() {
 // Frame Copy
 $("#buc").click(function() {
   
-  for ( zeile = 0; zeile < 10; zeile++) {
+  for ( zeile = 0; zeile < 11; zeile++) {
     var zeilearr = myAniObj["Frame_" + frame]["Zeile_" + zeile];
 	for ( x in zeilearr ) {
 	  mycopyFrame["Zeile_" + zeile][x] = myAniObj["Frame_" + frame]["Zeile_" + zeile][x];
@@ -261,7 +262,7 @@ $("#buc").click(function() {
 // Frame Paste
 $("#bup").click(function() {
   
-  for ( zeile = 0; zeile < 10; zeile++) {
+  for ( zeile = 0; zeile < 11; zeile++) {
     var zeilearr = mycopyFrame["Zeile_" + zeile];
 	for ( x in zeilearr ) {
       myAniObj["Frame_" + frame]["Zeile_" + zeile][x] = mycopyFrame["Zeile_" + zeile][x];
@@ -333,7 +334,7 @@ postValue("laufmode",this.value);
      }
    }
    getframe(frame);
-   for ( zeile = 0; zeile < 10; zeile++) {
+   for ( zeile = 0; zeile < 11; zeile++) {
     var zeilearr = myAniObj["Frame_" + frame]["Zeile_" + zeile];
 	for ( x in zeilearr ) {
 	  mycopyFrame["Zeile_" + zeile][x] = myAniObj["Frame_" + frame]["Zeile_" + zeile][x];
@@ -356,9 +357,9 @@ postValue("laufmode",this.value);
 	$("#delayslider").val(myAniObj["Frame_" + frame].Delay);
 	$("#delayoutput").val(myAniObj["Frame_" + frame].Delay);
 	
-	for ( zeile = 0; zeile < 10; zeile++) {
+	for ( zeile = 0; zeile < 11; zeile++) {
 	  if ( typeof myAniObj["Frame_" + frame]["Zeile_" + zeile] == "undefined" ) {
-	    myAniObj["Frame_" + frame]["Zeile_" + zeile] = [ "#000000","#000000","#000003","#000000","#000000","#000000","#000000","#000000","#000000","#000010","#000011" ];
+	    myAniObj["Frame_" + frame]["Zeile_" + zeile] = [ "#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000","#000000" ];
 	  }
 	  var zeilearr = myAniObj["Frame_" + frame]["Zeile_" + zeile];
 //	  console.log(zeilearr);

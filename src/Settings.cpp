@@ -1,12 +1,13 @@
 //******************************************************************************
-// Settings.cpp
+// Settings.cpp  –  jetzt mit LittleFS statt EEPROM
 //******************************************************************************
 
 #include "Settings.h"
+#include <LittleFS.h>
 
 Settings::Settings()
 {
-    loadFromEEPROM();
+    loadFromEEPROM();   // Name bleibt, Inhalt ändert sich
 }
 
 Settings::~Settings()
@@ -18,7 +19,7 @@ void Settings::resetToDefault()
 {
     mySettings.magicNumber = SETTINGS_MAGIC_NUMBER;
     mySettings.version = SETTINGS_VERSION;
-    strcpy (mySettings.systemname,WIFIHOSTNAME);
+    strcpy(mySettings.systemname, WIFIHOSTNAME);
     mySettings.useAbc = true;
     mySettings.brightness = 70;
     mySettings.color = WHITE;
@@ -36,33 +37,28 @@ void Settings::resetToDefault()
     mySettings.dayOnTime = 18000;
     mySettings.hourBeep = true;
     mySettings.volume = 100;
-    mySettings.sprecher = true;          //vicki
+    mySettings.sprecher = true;          // vicki
     mySettings.randomsound = false;
-    mySettings.weekdaysoundfile[0] = 8; //Sonntag
+    mySettings.weekdaysoundfile[0] = 8; // Sonntag
     mySettings.weekdaysoundfile[1] = 0;
     mySettings.weekdaysoundfile[2] = 1;
     mySettings.weekdaysoundfile[3] = 2;
     mySettings.weekdaysoundfile[4] = 3;
     mySettings.weekdaysoundfile[5] = 4;
-    mySettings.weekdaysoundfile[6] = 5;  //Samstag
+    mySettings.weekdaysoundfile[6] = 5;  // Samstag
     mySettings.weekendlater = true;
     mySettings.vickihans24h = true;
-    strcpy (mySettings.ntphost,NTP_SERVER);
+    strcpy(mySettings.ntphost, NTP_SERVER);
     mySettings.corner_color = ORANGE;
     mySettings.corner_colorChange = COLORCHANGE_FIVE;
     mySettings.bg_color = 0x320032;
     mySettings.enable_bg_color = 0;
-    strcpy (mySettings.openweatherapikey,DEFAULTAPIKEY);
-    strcpy (mySettings.openweatherlocation,LOCATION);
-    mySettings.highscore[0] = 0;
+    strcpy(mySettings.openweatherapikey, DEFAULTAPIKEY);
+    strcpy(mySettings.openweatherlocation, LOCATION);
+    for (int i = 0; i < 9; i++) mySettings.highscore[i] = 0;
     mySettings.highscore[1] = 40;
     mySettings.highscore[2] = 163;
     mySettings.highscore[3] = 176;
-    mySettings.highscore[4] = 0;
-    mySettings.highscore[5] = 0;
-    mySettings.highscore[6] = 0;
-    mySettings.highscore[7] = 0;
-    mySettings.highscore[8] = 0;
     mySettings.standort_hoehe = HOEHE_UEBER_0;
     mySettings.auto_mode_change = AUTO_MODECHANGE_TIME / 60;
     mySettings.ani_sunrise = true;
@@ -73,37 +69,80 @@ void Settings::resetToDefault()
     mySettings.networkDmxEnabled = true;
     mySettings.networkDmxPort = DDP_PORT;
     mySettings.networkDmxProtocol = 0;
-    saveToEEPROM();
+
+    saveToEEPROM();   // speichert jetzt in LittleFS
 }
 
-// Load settings from EEPROM
+// -------------------------------------------------
+// Laden aus LittleFS
+// -------------------------------------------------
 void Settings::loadFromEEPROM()
 {
-    EEPROM.begin(sizeof(mySettings)+8);
-    EEPROM.get(0, mySettings);
-    if (mySettings.magicNumber != SETTINGS_MAGIC_NUMBER)
+    if (!LittleFS.begin()) {
+        Serial.println(F("LittleFS mount failed – using defaults"));
         resetToDefault();
-    else if (mySettings.version == 1)
-    {
-        mySettings.networkDmxEnabled = true;
-        mySettings.networkDmxPort = DDP_PORT;
-        mySettings.networkDmxProtocol = 0;
-        mySettings.version = SETTINGS_VERSION;
-        EEPROM.put(0, mySettings);
+        return;
     }
-    else if (mySettings.version != SETTINGS_VERSION)
+
+    File file = LittleFS.open("/settings.bin", "r");
+    if (!file) {
+        Serial.println(F("No settings file found – using defaults"));
         resetToDefault();
-    EEPROM.end();
+        return;
+    }
+
+    size_t size = file.size();
+    if (size != sizeof(mySettings)) {
+        Serial.printf("Settings file size mismatch (%u vs %u) – using defaults\n",
+                      size, sizeof(mySettings));
+        file.close();
+        resetToDefault();
+        return;
+    }
+
+    file.read((uint8_t*)&mySettings, sizeof(mySettings));
+    file.close();
+
+    // Version / Magic prüfen
+    if (mySettings.magicNumber != SETTINGS_MAGIC_NUMBER ||
+        mySettings.version != SETTINGS_VERSION)
+    {
+        Serial.println(F("Settings version/magic mismatch – resetting"));
+        resetToDefault();
+        return;
+    }
+
+#ifdef DEBUG
+    Serial.println(F("Settings loaded from LittleFS."));
+#endif
 }
 
-// Write settings to EEPROM
-void Settings::saveToEEPROM()
+// -------------------------------------------------
+// Speichern in LittleFS
+// -------------------------------------------------
+bool Settings::saveToEEPROM()
 {
+    if (!LittleFS.begin()) {
+        Serial.println(F("ERROR: LittleFS mount failed"));
+        return false;
+    }
+
+    File file = LittleFS.open("/settings.bin", "w");
+    if (!file) {
+        Serial.println(F("ERROR: Could not open /settings.bin for writing"));
+        return false;
+    }
+
+    size_t written = file.write((uint8_t*)&mySettings, sizeof(mySettings));
+    file.close();
+
+    if (written != sizeof(mySettings)) {
+        Serial.println(F("ERROR: Could not write all settings to LittleFS"));
+        return false;
+    }
+
 #ifdef DEBUG
-    Serial.println("Settings saved to EEPROM.");
+    Serial.println(F("Settings saved to LittleFS (/settings.bin)."));
 #endif
-    EEPROM.begin(sizeof(mySettings)+8);
-    EEPROM.put(0, mySettings);
-    //EEPROM.commit();
-    EEPROM.end();
+    return true;
 }

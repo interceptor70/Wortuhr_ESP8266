@@ -111,7 +111,7 @@ bool loadAnimation(String aniname )
   for ( uint8_t f = 0;f < MAXFRAMES;f++)
   {
      myanimation.frame[f].delay = 0;
-     for ( uint8_t zeile = 0;zeile <= 9;zeile++)
+     for ( uint8_t zeile = 0;zeile <= 10;zeile++)
      {
         for ( uint8_t x = 0;x <= 10;x++)
         {
@@ -183,7 +183,7 @@ bool loadAnimation(String aniname )
     Serial.println (f);
     Serial.print ("myanimation.frame.delay: ");
     Serial.println (myanimation.frame[f].delay);
-    for ( uint8_t zeile = 0;zeile <= 9;zeile++)
+    for ( uint8_t zeile = 0;zeile <= 10;zeile++)
     {
       Serial.print ("myanimation.frame.zeile: ");
       Serial.print (zeile);
@@ -220,6 +220,11 @@ bool loadjsonarry( int8_t frame, uint8_t zeile, String &jsonBuffer)
   else
   {
     zeile_json = "Zeile_" + String(zeile);
+    if (frame < 0 || frame > MAXFRAMES || zeile > 10 || myObject[zeile_json].length() > 11)
+    {
+      Serial.println(F("Load JSON_ARRAY: Invalid frame or matrix dimensions"));
+      return false;
+    }
     for ( uint8_t x = 0;x < myObject[zeile_json].length();x++)
     {
       farbwert = (const char*)myObject[zeile_json][x];
@@ -281,7 +286,7 @@ bool saveAnimation(String aniname ) {
       if ( f > 0 && myanimation.frame[f].delay == 0 ) break;
       anioutput += F(" \"Frame_");  anioutput += String(f); anioutput += F("\" : {\n");
       anioutput += F("  \"Delay\" : "); anioutput += String(myanimation.frame[f].delay); anioutput += F(",\n");
-      for ( uint8_t z = 0;z <= 9;z++)
+      for ( uint8_t z = 0;z <= 10;z++)
       {
          fk = false;
          anioutput += F("  \"Zeile_"); anioutput += String(z); anioutput += F("\" : [ ");
@@ -292,7 +297,7 @@ bool saveAnimation(String aniname ) {
            fk = true;
          } 
          delay(0);
-         if ( z < 9 ) { anioutput += F(" ],\n");} else {anioutput += F(" ]\n");}
+         if ( z < 10 ) { anioutput += F(" ],\n");} else {anioutput += F(" ]\n");}
       }
       if ( f < MAXFRAMES-1 ) 
       { 

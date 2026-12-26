@@ -63,6 +63,8 @@ get meineWortuhr all
 
 set meineWortuhr current_mode MODE_TIME
 set meineWortuhr Helligkeit 60
+set meineWortuhr Transition Snake
+set meineWortuhr TransitionTest
 set meineWortuhr Nachricht text Hallo Welt
 set meineWortuhr Lauftext Guten Morgen
 set meineWortuhr Animation HERZ
@@ -110,6 +112,8 @@ set meineWortuhr NachrichtPreset Paket
 set meineWortuhr EventPreset Geburtstag
 set meineWortuhr AudioPreset Begruessung
 ```
+
+MP3-Dateien aus `Sounds/mp3` werden als `AudioPreset`-Auswahl angeboten und über ihre vierstellige Dateinummer abgespielt.
 
 ## Müll-Erinnerungen
 

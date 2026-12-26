@@ -19,7 +19,7 @@
 
 typedef struct
   {
-    color_s color[11][10];
+    color_s color[11][11];
     uint16_t delay;
   } s_frame;
 

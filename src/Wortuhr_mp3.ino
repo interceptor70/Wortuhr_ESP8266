@@ -160,7 +160,7 @@ ESP8266HTTPUpdateServer httpUpdater;
 //Audio Sound
 #ifdef AUDIO_SOUND
 //SoftwareSerial SoftSer(PIN_AUDIO_TX, PIN_AUDIO_RX, false, 128);
-SoftwareSerial SoftSer(PIN_AUDIO_TX, PIN_AUDIO_RX, false);
+SoftwareSerial SoftSer(PIN_AUDIO_TX, PIN_AUDIO_RX, false, 16);
 
 DFRobotDFPlayerMini Mp3Player;
 int16_t SOUNDBASENR[17] = {AUDIO_BASENR0, AUDIO_BASENR1, AUDIO_BASENR2, AUDIO_BASENR3, AUDIO_BASENR4, AUDIO_BASENR5,
@@ -252,10 +252,14 @@ uint8_t errorCounterNTP = 0;
 bool aktntptime = false;
 
 // Screenbuffer
-uint16_t matrix[10] = {};
-uint16_t matrixOld[10] = {};
+uint16_t matrix[11] = {};
+uint16_t matrixOld[11] = {};
 boolean screenBufferNeedsUpdate = true;
 bool wortuhrinit = true;
+#ifdef DEBUG_MATRIX
+uint16_t debugMatrixBuffer[11] = {};
+bool debugMatrixActive = false;
+#endif
 
 // Mode
 Mode mode = MODE_TIME;
@@ -508,6 +512,7 @@ void setup()
   Serial.print(F("Setting up Audio Sound."));
   pinMode(PIN_AUDIO_BUSY, INPUT);
   SoftSer.begin(9600);  // Einstellen der Baudrate auf 9600
+  SoftSer.setTimeout(64);   // verhindert langes Blockieren
   //  SoftSer.begin(9600,SWSERIAL_8N1,PIN_AUDIO_TX, PIN_AUDIO_RX,false, 128);
   delay(500);
   Mp3Player.begin(SoftSer); // Starten der seriellen Kommunikation zwischen dem D1 Mini und dem MP3 Modul.
@@ -717,13 +722,6 @@ void setup()
       Serial.printf("Drift (RTC): %d sec.\r\n", tempNtpTime - timeZone.toUTC(RTC.get()));
 #endif
 #endif
-      if ( ausperiode() && !b_showip )
-      {
-#ifdef DEBUG
-        Serial.println(F("AusPeriode -> ModeBlank"));
-#endif
-        setMode(MODE_BLANK);
-      }
     }
     else
     {
@@ -864,6 +862,7 @@ void setup()
 void loop()
 {
   ESP.wdtFeed(); //Setzt den Timer beider Watchdogs (Hardware+Software) zurück
+  yield();
   aktDay = day();
   aktHour = hour();
   aktMinute = minute();
@@ -1986,7 +1985,7 @@ void loop()
   {
     screenBufferNeedsUpdate = false;
     // Save old screenbuffer
-    for (uint8_t i = 0; i <= 9; i++) matrixOld[i] = matrix[i];
+    for (uint8_t i = 0; i <= 10; i++) matrixOld[i] = matrix[i];
     if ( mode != MODE_TIME ) ModeSequenz++;
     modeExtraTime = 0;
     switch (mode)
@@ -2582,6 +2581,13 @@ void loop()
 
     // write screenbuffer to display
 
+#ifdef DEBUG_MATRIX
+    if (debugMatrixActive)
+    {
+      writeScreenBuffer(debugMatrixBuffer, settings.mySettings.color, brightness);
+    }
+    else
+#endif
     switch (mode)
     {
       case MODE_BLANK:
@@ -2855,9 +2861,7 @@ void loop()
       case MODE_SHOWANIMATION:
         if ( !showAnimation(brightness) )
         {
-          akt_aniframe = 0;
-          akt_aniloop = 0;
-          screenBufferNeedsUpdate = true;
+          setMode(MODE_TIME);
         }
         break;
       case MODE_MAKEANIMATION:
@@ -2892,7 +2896,11 @@ void loop()
 
   // Wait for mode timeout then switch back to time
 
-  if ((millis() > (modeExtraTime + modeTimeout + SHOW_MODE_TIMEOUT)) && modeTimeout )
+  if (
+#ifdef DEBUG_MATRIX
+      !debugMatrixActive &&
+#endif
+      (millis() > (modeExtraTime + modeTimeout + SHOW_MODE_TIMEOUT)) && modeTimeout )
   {
 
     ModeSequenz = 0;
@@ -2937,32 +2945,53 @@ void loop()
   Transitions
 ******************************************************************************/
 
+// Die zweite Minuten-LED zeigt bei aktivem Alarm dessen Farbe.
+void drawIndicatorLeds(const uint16_t screenBuffer[], uint8_t brightness)
+{
+  for (uint8_t i = 0; i < 4; i++)
+  {
+    uint8_t indicatorColor = settings.mySettings.corner_color;
+    bool on = bitRead(screenBuffer[i], 4);
+    if (i == 1 && bitRead(screenBuffer[4], 4))
+    {
+      on = true;
+#ifdef ALARM_LED_COLOR
+      indicatorColor = ALARM_LED_COLOR;
+#endif
+    }
+    ledDriver.setPixel(112 + i * 2, indicatorColor, on ? brightness : 0);
+  }
+}
+
 void moveScreenBufferUp(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  for (uint8_t z = 0; z <= 9; z++)
+  uint16_t shifted[11];
+  for (uint8_t i = 0; i <= 10; i++) shifted[i] = screenBufferOld[i];
+  for (uint8_t z = 0; z <= 10; z++)
   {
     ledDriver.clear();
-    for (uint8_t i = 0; i <= 9; i++)
+    for (uint8_t i = 0; i <= 10; i++)
     {
-      if ( i == 9 )
+      if ( i == 10 )
       {
-        screenBufferOld[i] = screenBufferNew[z] & 0b1111111111100000;
+        shifted[i] = screenBufferNew[z] & 0b1111111111100000;
       }
       else
       {
-        screenBufferOld[i] = screenBufferOld[i + 1] & 0b1111111111100000;
+        shifted[i] = shifted[i + 1] & 0b1111111111100000;
       }
       for (uint8_t x = 0; x <= 10; x++)
       {
-        if ( 8 - z >= i ) {
-          if (bitRead(screenBufferOld[i], 15 - x)) ledDriver.setPixel(x, i, colorold, brightness);
+        if ( 9 - z >= i ) {
+          if (bitRead(shifted[i], 15 - x)) ledDriver.setPixel(x, i, colorold, brightness);
         }
         else
         {
-          if (bitRead(screenBufferOld[i], 15 - x)) ledDriver.setPixel(x, i, color, brightness);
+          if (bitRead(shifted[i], 15 - x)) ledDriver.setPixel(x, i, color, brightness);
         }
       }
     }
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -2972,30 +3001,33 @@ void moveScreenBufferUp(uint16_t screenBufferOld[], uint16_t screenBufferNew[], 
 
 void moveScreenBufferDown(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  for (int z = 9; z >= 0; z--)
+  uint16_t shifted[11];
+  for (uint8_t i = 0; i <= 10; i++) shifted[i] = screenBufferOld[i];
+  for (int z = 10; z >= 0; z--)
   {
     ledDriver.clear();
-    for (int i = 9; i >= 0; i--)
+    for (int i = 10; i >= 0; i--)
     {
       if ( i == 0 )
       {
-        screenBufferOld[i] = screenBufferNew[z] & 0b1111111111100000;
+        shifted[i] = screenBufferNew[z] & 0b1111111111100000;
       }
       else
       {
-        screenBufferOld[i] = screenBufferOld[i - 1] & 0b1111111111100000;
+        shifted[i] = shifted[i - 1] & 0b1111111111100000;
       }
       for (uint8_t x = 0; x <= 10; x++)
       {
-        if ( 8 - z >= i ) {
-          if (bitRead(screenBufferOld[i], 15 - x)) ledDriver.setPixel(x, i, color, brightness);
+        if ( 9 - z >= i ) {
+          if (bitRead(shifted[i], 15 - x)) ledDriver.setPixel(x, i, color, brightness);
         }
         else
         {
-          if (bitRead(screenBufferOld[i], 15 - x)) ledDriver.setPixel(x, i, colorold, brightness);
+          if (bitRead(shifted[i], 15 - x)) ledDriver.setPixel(x, i, colorold, brightness);
         }
       }
     }
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3005,9 +3037,9 @@ void moveScreenBufferDown(uint16_t screenBufferOld[], uint16_t screenBufferNew[]
 
 void moveScreenBufferLeft(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  uint16_t m_old[10] = {};
-  uint16_t m_new[10] = {};
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  uint16_t m_old[11] = {};
+  uint16_t m_new[11] = {};
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     m_old[ze] = screenBufferOld[ze];
     m_new[ze] = screenBufferNew[ze];
@@ -3015,7 +3047,7 @@ void moveScreenBufferLeft(uint16_t screenBufferOld[], uint16_t screenBufferNew[]
   for (uint8_t z = 0; z <= 10; z++)
   {
     ledDriver.clear();
-    for (uint8_t i = 0; i <= 9; i++)
+    for (uint8_t i = 0; i <= 10; i++)
     {
       m_old[i] = (( m_old[i] & 0b1111111111100000 ) << 1  | (( m_new[i] >> 10 ) & 0b0000000000100000 )) & 0b1111111111100000;
       m_new[i] = (m_new[i] << 1) & 0b1111111111100000;
@@ -3032,6 +3064,7 @@ void moveScreenBufferLeft(uint16_t screenBufferOld[], uint16_t screenBufferNew[]
         }
       }
     }
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3041,9 +3074,9 @@ void moveScreenBufferLeft(uint16_t screenBufferOld[], uint16_t screenBufferNew[]
 
 void moveScreenBufferRight(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  uint16_t m_old[10] = {};
-  uint16_t m_new[10] = {};
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  uint16_t m_old[11] = {};
+  uint16_t m_new[11] = {};
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     m_old[ze] = screenBufferOld[ze];
     m_new[ze] = screenBufferNew[ze];
@@ -3051,7 +3084,7 @@ void moveScreenBufferRight(uint16_t screenBufferOld[], uint16_t screenBufferNew[
   for (uint8_t z = 0; z <= 10; z++)
   {
     ledDriver.clear();
-    for (uint8_t i = 0; i <= 9; i++)
+    for (uint8_t i = 0; i <= 10; i++)
     {
       m_old[i] = (m_old[i] >> 1 | m_new[i] << 10) & 0b1111111111100000;
       m_new[i] = (m_new[i] >> 1) & 0b1111111111100000;
@@ -3068,6 +3101,7 @@ void moveScreenBufferRight(uint16_t screenBufferOld[], uint16_t screenBufferNew[
         }
       }
     }
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3077,32 +3111,35 @@ void moveScreenBufferRight(uint16_t screenBufferOld[], uint16_t screenBufferNew[
 
 void moveScreenBufferLeftDown(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  for (int z = 0; z <= 9; z++)
+  uint16_t shifted[11];
+  for (uint8_t i = 0; i <= 10; i++) shifted[i] = screenBufferOld[i];
+  for (int z = 0; z <= 10; z++)
   {
     ledDriver.clear();
-    for (int i = 0; i <= 8 ; i++)
+    for (int i = 0; i <= 9 ; i++)
     {
-      screenBufferOld[9 - i] = (screenBufferOld[8 - i] & 0b1111111111100000) << 1;
+      shifted[10 - i] = (shifted[9 - i] & 0b1111111111100000) << 1;
     }
     for (int i = 0; i <= z ; i++)
     {
-      screenBufferOld[i] = ((screenBufferNew[9 + i - z] >> (14 - z)) << 5) & 0b1111111111100000;
+      shifted[i] = ((screenBufferNew[10 + i - z] >> (14 - z)) << 5) & 0b1111111111100000;
     }
 
-    for (int y = 0; y <= 9; y++)
+    for (int y = 0; y <= 10; y++)
     {
       for (uint8_t x = 0; x <= 10; x++)
       {
         if ( y <= z ) {
-          if (bitRead(screenBufferOld[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
+          if (bitRead(shifted[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
         }
         else
         {
-          if (bitRead(screenBufferOld[y], 15 - x)) ledDriver.setPixel(x, y, colorold, brightness);
+          if (bitRead(shifted[y], 15 - x)) ledDriver.setPixel(x, y, colorold, brightness);
         }
       }
     }
 
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3112,32 +3149,35 @@ void moveScreenBufferLeftDown(uint16_t screenBufferOld[], uint16_t screenBufferN
 
 void moveScreenBufferRightDown(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  for (int z = 0; z <= 9; z++)
+  uint16_t shifted[11];
+  for (uint8_t i = 0; i <= 10; i++) shifted[i] = screenBufferOld[i];
+  for (int z = 0; z <= 10; z++)
   {
     ledDriver.clear();
-    for (int i = 0; i <= 8 ; i++)
+    for (int i = 0; i <= 9 ; i++)
     {
-      screenBufferOld[9 - i] = screenBufferOld[8 - i] >> 1 & 0b1111111111100000;
+      shifted[10 - i] = shifted[9 - i] >> 1 & 0b1111111111100000;
     }
     for (int i = 0; i <= z ; i++)
     {
-      screenBufferOld[i] = (screenBufferNew[9 + i - z] << (9 - z)) & 0b1111111111100000;
+      shifted[i] = (screenBufferNew[10 + i - z] << (10 - z)) & 0b1111111111100000;
     }
 
-    for (int y = 0; y <= 9; y++)
+    for (int y = 0; y <= 10; y++)
     {
       for (uint8_t x = 0; x <= 10; x++)
       {
         if ( y <= z ) {
-          if (bitRead(screenBufferOld[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
+          if (bitRead(shifted[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
         }
         else
         {
-          if (bitRead(screenBufferOld[y], 15 - x)) ledDriver.setPixel(x, y, colorold, brightness);
+          if (bitRead(shifted[y], 15 - x)) ledDriver.setPixel(x, y, colorold, brightness);
         }
       }
     }
 
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3147,52 +3187,26 @@ void moveScreenBufferRightDown(uint16_t screenBufferOld[], uint16_t screenBuffer
 
 void moveScreenBufferCenter(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  uint16_t mask[5] = {};
-  mask[0] = 0b1000000000100000;
-  mask[1] = 0b1100000001100000;
-  mask[2] = 0b1110000011100000;
-  mask[3] = 0b1111000111100000;
-  mask[4] = 0b1111101111100000;
-  uint16_t m_old[10] = {};
-  uint16_t m_new[10] = {};
-  for (uint8_t ze = 0; ze <= 9; ze++)
-  {
-    m_old[ze] = screenBufferOld[ze] & 0b1111111111100000;
-    m_new[ze] = screenBufferNew[ze];
-  }
-  //##################### Old zur Mitte #########################################
-  for (int i = 0; i <= 4; i++)
-  {
-    for (int z = 0; z <= 4; z++)
+  for (int phase = 0; phase < 2; phase++)
+    for (int step = 1; step <= 5; step++)
     {
-      m_old[z] = ((m_old[z] & 0b1111110000000000) >> 1) | ((m_old[z] & 0b0000001111110000) << 1);
-      m_old[9 - z] = ((m_old[9 - z] & 0b1111110000000000) >> 1) | ((m_old[9 - z] & 0b0000001111110000) << 1);
+      int offset = phase == 0 ? step : 5 - step;
+      const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+      uint8_t frameColor = phase == 0 ? colorold : color;
+      ledDriver.clear();
+      for (int y = 0; y <= 10; y++)
+        for (int x = 0; x <= 10; x++)
+          if (bitRead(source[y], 15 - x))
+          {
+            int destX = x < 5 ? min(x + offset, 5) : max(x - offset, 5);
+            int destY = y < 5 ? min(y + offset, 5) : max(y - offset, 5);
+            ledDriver.setPixel(destX, destY, frameColor, brightness);
+          }
+      drawIndicatorLeds(screenBufferNew, brightness);
+      ledDriver.show();
+      handle_Webserver(__LINE__);
+      delay(TRANSITION_SPEED);
     }
-    for (int z = 0; z <= 3; z++)
-    {
-      m_old[z + 5] = m_old[z + 6];
-      m_old[4 - z] = m_old[3 - z];
-    }
-    m_old[9] = 0;
-    m_old[0] = 0;
-    writeScreenBuffer(m_old, colorold, brightness);
-    handle_Webserver(__LINE__);
-    delay(TRANSITION_SPEED);
-  }
-  //###################### New aus der Mitte ########################################
-  for (int i = 4; i >= 0 ; i--)
-  {
-    for (int z = 0; z <= 4 - i; z++)
-    {
-      m_old[i + z] =   ((m_new[z]  & mask[4 - i]) >> (i + 1) & 0b1111110000000000) | ((m_new[z]  & mask[4 - i]) << (i + 1) & 0b0000011111100000);
-      m_old[9 - i - z] = ((m_new[9 - z] & mask[4 - i]) >> (i + 1) & 0b1111110000000000) | ((m_new[9 - z] & mask[4 - i]) << (i + 1) & 0b0000011111100000);
-    }
-    writeScreenBuffer(m_old, color, brightness);
-    handle_Webserver(__LINE__);
-    delay(TRANSITION_SPEED);
-  }
-
-  handle_Webserver(__LINE__);
   writeScreenBuffer(screenBufferNew, color, brightness);
 }
 
@@ -3242,7 +3256,7 @@ void matrix_regen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_
     {
       sline[aktline] = 3 - (aktline % 2);
 
-      if ( mline[aktline] == 0 && mline_max[aktline] < 10)
+      if ( mline[aktline] == 0 && mline_max[aktline] < 11)
       {
         mline[aktline] = 1;
         mline_max[aktline]++;
@@ -3269,11 +3283,11 @@ void matrix_regen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_
         {
           mline[aktline] = mline[aktline] << 1;
           wline[aktline] = wline[aktline] << 1;
-          if ( (mline[aktline] & 0x3FF)  == 0 && (wline[aktline] & 0x3FF) == 0 ) mleer = mleer | 1 << aktline;
+          if ( (mline[aktline] & 0x7FF)  == 0 && (wline[aktline] & 0x7FF) == 0 ) mleer = mleer | 1 << aktline;
         }
       }
       ledDriver.clear();
-      for ( uint16_t y = 0; y <= 9; y++ )
+      for ( uint16_t y = 0; y <= 10; y++ )
       {
         for ( uint16_t x = 0; x <= 10; x++ )
         {
@@ -3304,6 +3318,7 @@ void matrix_regen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_
           }
         } // x
       }  // y
+      drawIndicatorLeds(screenBufferNew, brightness);
       ledDriver.show();
       delay (int(TRANSITION_SPEED / 9));
       delay (1);
@@ -3334,41 +3349,40 @@ void moveSeriell(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t
   int aquad;
   int adelay;
 
-  for (int a = 0; a <= 109; a++)
+  for (int a = 0; a <= 120; a++)
   {
     ledDriver.clear();
-    for (int b = 0; b <= 109; b++)
+    for (int b = 0; b <= 120; b++)
     {
       s_old = a + b + 1;
       pointerbuffer = pgm_read_word(&seriellpointer[sertype][b]);
-      xold_dest = pointerbuffer % 11;         //seriellpointer ist in Modes.h definiert
       yold_dest = pointerbuffer / 11;
-      pointerbuffer = pgm_read_word(&seriellpointer[sertype][s_old]);
-      xold_source = pointerbuffer % 11;
-      yold_source = pointerbuffer / 11;
-
-      c = 109 - b;
+      xold_dest = yold_dest % 2 ? 10 - pointerbuffer % 11 : pointerbuffer % 11;
+      c = 120 - b;
       s_new = a - c;
 
       xnew_dest = xold_dest;
       ynew_dest = yold_dest;
-      pointerbuffer = pgm_read_word(&seriellpointer[sertype][s_new]);
-      xnew_source = pointerbuffer % 11;
-      ynew_source = pointerbuffer / 11;
-
       if (  c > a )
       {
+        pointerbuffer = pgm_read_word(&seriellpointer[sertype][s_old]);
+        yold_source = pointerbuffer / 11;
+        xold_source = yold_source % 2 ? 10 - pointerbuffer % 11 : pointerbuffer % 11;
         if (bitRead(screenBufferOld[yold_source], 15 - xold_source)) ledDriver.setPixel(xold_dest, yold_dest, colorold, brightness);
       }
       else
       {
+        pointerbuffer = pgm_read_word(&seriellpointer[sertype][s_new]);
+        ynew_source = pointerbuffer / 11;
+        xnew_source = ynew_source % 2 ? 10 - pointerbuffer % 11 : pointerbuffer % 11;
         if (bitRead(screenBufferNew[ynew_source], 15 - xnew_source)) ledDriver.setPixel(xnew_dest, ynew_dest, color, brightness);
       }
     }
 
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
-    aquad = (130 - a) * (130 - a); // damit wir am Ende quadratisch immer langsamer werden
+    aquad = (141 - a) * (141 - a); // damit wir am Ende quadratisch immer langsamer werden
     //    delay(2*TRANSITION_SPEED/(1+((120-a)/10)));
     adelay = 5 + ( 360 * TRANSITION_SPEED / aquad);
     delay(adelay);
@@ -3379,15 +3393,15 @@ void moveSeriell(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t
 
 void farbenmeer(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
-  uint16_t zufallszeile[10] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
+  uint16_t zufallszeile[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
   uint16_t zufallsbuffer;
   uint16_t zufallsspalte[11] = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
   //  uint16_t zufallsspalte[11] = {0x20,0x40,0x80,0x100,0x200,0x400,0x800,0x1000,0x2000,0x4000,0x8000};
   uint16_t zufallsindex;
   // Zufälliges Vertauschen von jeweils 2 Zeilenwerten:
-  for (uint8_t i = 0; i <= 9; i++)
+  for (uint8_t i = 0; i <= 10; i++)
   {
-    zufallsindex = random(0, 10);
+    zufallsindex = random(0, 11);
     zufallsbuffer = zufallszeile[zufallsindex];
     zufallszeile[zufallsindex] = zufallszeile[i];
     zufallszeile[i] = zufallsbuffer;
@@ -3403,12 +3417,12 @@ void farbenmeer(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
   // Farben füllen
   for (uint8_t x = 0; x <= 10; x++)
   {
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
       zufallsindex = y + x;
       if ( zufallsindex > 10) zufallsindex = zufallsindex - 11;
-      screenBufferOld[zufallszeile[y]] = screenBufferOld[zufallszeile[y]] | zufallsspalte[zufallsindex];
       ledDriver.setPixel(zufallsspalte[zufallsindex], zufallszeile[y], random(1, COLOR_COUNT + 1) , brightness);
+      drawIndicatorLeds(screenBufferNew, brightness);
       ledDriver.show();
       handle_Webserver(__LINE__);
       if ( wortuhrinit ) {
@@ -3423,7 +3437,7 @@ void farbenmeer(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
   // Farben leeren
   for (uint8_t x = 0; x <= 10; x++)
   {
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
       zufallsindex = y + x;
       if ( zufallsindex > 10) zufallsindex = zufallsindex - 11;
@@ -3435,6 +3449,7 @@ void farbenmeer(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
       {
         ledDriver.setPixel(zufallsspalte[zufallsindex], zufallszeile[y], color , 0);
       }
+      drawIndicatorLeds(screenBufferNew, brightness);
       ledDriver.show();
       handle_Webserver(__LINE__);
       if ( wortuhrinit ) {
@@ -3470,12 +3485,12 @@ void regenbogen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
     {99     , 99     , 99     , 99     , 99     , 99     , 99     , 99     , 99     , 99     , 99    }
   };
 
-  for (uint8_t d = 0; d < 19; d++)
+  for (uint8_t d = 0; d < 21; d++)
   {
     ledDriver.clear();
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
-      startbogen = 9 - d;
+      startbogen = 10 - d;
       bogenidx = y - startbogen;
       if ( startbogen < 0 ) startbogen = 0;
       for (uint8_t x = 0; x <= 10; x++)
@@ -3497,6 +3512,7 @@ void regenbogen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
         }
       }
     }
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED * 15 / 10);
@@ -3511,26 +3527,26 @@ void regenbogen(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t 
 // kreistoBuffer
 // legt einen Kreis und die innere Kreisfläche jeweils in eine matrix
 // x0: x-Koordinate 0-10 (0=links 10=rechts)
-// y0: y-Koordinate 0-9 (0=oben 9=unten)
+// y0: y-Koordinate 0-10 (0=oben 10=unten)
 // r: Radius
 // Rückgabe: true wenn Kreis innerhalb der Matrix ist. false wenn nicht.
 bool kreistoBuffer(uint16_t kreislinie[], uint16_t kreisflaeche[], int8_t x0, int8_t y0, int8_t r)
 {
-  int8_t maxy = 10;
+  int8_t maxy = 11;
   int8_t maxx = 11;
   int8_t f = 1 - r;
   int8_t ddF_x = 1;
   int8_t ddF_y = -2 * r;
   int8_t x = 0;
   int8_t y = r;
-  uint16_t matrix[10] = {};
-  uint16_t matrixf[10] = {};
+  uint16_t matrix[11] = {};
+  uint16_t matrixf[11] = {};
   uint16_t mask = 0b1111111111100000;
   uint16_t tst = 0;
 
   bool retval = false;
 
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     matrix[ze] = 0;
     matrixf[ze] = mask;
@@ -3589,7 +3605,7 @@ bool kreistoBuffer(uint16_t kreislinie[], uint16_t kreisflaeche[], int8_t x0, in
     }
   }
 
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     kreislinie[ze] = matrix[ze];
     if ( kreislinie[ze] > 0 ) retval = true;
@@ -3601,25 +3617,25 @@ void kreise (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t col
 {
 
   uint16_t xbuff;
-  uint16_t m_old[10] = {};
-  uint16_t m_new[10] = {};
+  uint16_t m_old[11] = {};
+  uint16_t m_new[11] = {};
 
-  uint16_t kreis1[10] = {};
-  uint16_t kreis1fl[10] = {};
+  uint16_t kreis1[11] = {};
+  uint16_t kreis1fl[11] = {};
   bool work1 = true;
   uint8_t mp1x = random(2, 6);
   uint8_t mp1y = random(2, 6);
   uint8_t r1 = 0;
 
-  uint16_t kreis2[10] = {};
-  uint16_t kreis2fl[10] = {};
+  uint16_t kreis2[11] = {};
+  uint16_t kreis2fl[11] = {};
   bool work2 = false;
   uint8_t mp2x = random(5, 10);
   uint8_t mp2y = random(5, 9);
   uint8_t r2 = 0;
 
-  uint16_t kreis3[10] = {};
-  uint16_t kreis3fl[10] = {};
+  uint16_t kreis3[11] = {};
+  uint16_t kreis3fl[11] = {};
   bool work3 = false;
   uint8_t mp3x = random(3, 8);
   uint8_t mp3y = random(2, 7);
@@ -3628,7 +3644,7 @@ void kreise (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t col
   uint8_t uhrcolor = colorold;
 
   // Init
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     m_old[ze] = screenBufferOld[ze];
     m_new[ze] = screenBufferNew[ze];
@@ -3639,10 +3655,10 @@ void kreise (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t col
     ledDriver.clear();
     if ( work1) work1 = kreistoBuffer(kreis1, kreis1fl, mp1x, mp1y, r1);
     if ( work2) work2 = kreistoBuffer(kreis2, kreis2fl, mp2x, mp2y, r2);
-    if ( work3) work3 = kreistoBuffer(kreis3, kreis3fl, mp1x, mp3y, r3);
+    if ( work3) work3 = kreistoBuffer(kreis3, kreis3fl, mp3x, mp3y, r3);
 
 
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
       if (work3)
       {
@@ -3678,6 +3694,7 @@ void kreise (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t col
       handle_Webserver(__LINE__);
     }
 
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     delay(TRANSITION_SPEED + 10);
   }
@@ -3697,20 +3714,20 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
   uint8_t spy = random(3, 8);
   uint8_t dl = 0;
   uint16_t xbuff;
-  uint16_t m_old[10] = {};
-  uint16_t m_new[10] = {};
-  uint16_t lquad_old[10] = {};
-  uint16_t lquad_new[10] = {};
-  uint16_t lquad_disp[10] = {};
-  uint16_t squad_old[10] = {};
-  uint16_t squad_new[10] = {};
-  uint16_t squad_disp[10] = {};
+  uint16_t m_old[11] = {};
+  uint16_t m_new[11] = {};
+  uint16_t lquad_old[11] = {};
+  uint16_t lquad_new[11] = {};
+  uint16_t lquad_disp[11] = {};
+  uint16_t squad_old[11] = {};
+  uint16_t squad_new[11] = {};
+  uint16_t squad_disp[11] = {};
   uint16_t mask = 0b1111111111100000;
   bool q2 = false;
   bool work = true;
 
   // Init
-  for (uint8_t ze = 0; ze <= 9; ze++)
+  for (uint8_t ze = 0; ze <= 10; ze++)
   {
     m_old[ze] = screenBufferOld[ze];
     m_new[ze] = screenBufferNew[ze];
@@ -3729,7 +3746,7 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
     dl++;
     work = false;
     ledDriver.clear();
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
       lquad_old[y] = lquad_new[y];
       m_old[y] = m_old[y] & ~lquad_disp[y];
@@ -3747,6 +3764,7 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
       if ( squad_disp[y] > 0 ) work = true;
     }
 
+    drawIndicatorLeds(screenBufferNew, brightness);
     ledDriver.show();
     handle_Webserver(__LINE__);
     delay(TRANSITION_SPEED);
@@ -3755,12 +3773,12 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
     {
       lquad_new[yc] = lquad_old[yc + 1];
     }
-    for (uint8_t yc = 9 ; yc >= lpy + 1; yc--)
+    for (uint8_t yc = 10 ; yc >= lpy + 1; yc--)
     {
       lquad_new[yc] = lquad_old[yc - 1];
     }
     // Löschquadrat nach links und rechts erweitern
-    for (uint8_t ye = 0; ye <= 9; ye++)
+    for (uint8_t ye = 0; ye <= 10; ye++)
     {
       xbuff = lquad_new[ye];
       lquad_new[ye] = lquad_new[ye] * 2 | lquad_new[ye];
@@ -3776,12 +3794,12 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
       {
         squad_new[yc] = squad_old[yc + 1];
       }
-      for (uint8_t yc = 9 ; yc >= spy + 1; yc--)
+      for (uint8_t yc = 10 ; yc >= spy + 1; yc--)
       {
         squad_new[yc] = squad_old[yc - 1];
       }
       // Setzquadrat nach links und rechts erweitern
-      for (uint8_t ye = 0; ye <= 9; ye++)
+      for (uint8_t ye = 0; ye <= 10; ye++)
       {
         xbuff = squad_new[ye];
         squad_new[ye] = squad_new[ye] * 2 | squad_new[ye];
@@ -3802,10 +3820,10 @@ void quadrate (uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t c
 void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
 {
   transitionInProgress = true;
-  uint16_t visited[10] = {};
+  uint16_t visited[11] = {};
   const uint16_t mask = 0b1111111111100000;
 
-  for (uint8_t y = 0; y <= 9; y++)
+  for (uint8_t y = 0; y <= 10; y++)
   {
     if ((y & 1) == 0)
     {
@@ -3813,7 +3831,7 @@ void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uin
       {
         visited[y] |= (uint16_t)(1 << (15 - x)) & mask;
         ledDriver.clear();
-        for (uint8_t dy = 0; dy <= 9; dy++)
+        for (uint8_t dy = 0; dy <= 10; dy++)
         {
           for (uint8_t dx = 0; dx <= 10; dx++)
           {
@@ -3825,6 +3843,7 @@ void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uin
             if (dx == x && dy == y) ledDriver.setPixel(dx, dy, WHITE, brightness);
           }
         }
+        drawIndicatorLeds(screenBufferNew, brightness);
         ledDriver.show();
         handle_Webserver(__LINE__);
         delay(TRANSITION_SPEED / 3 > 5 ? TRANSITION_SPEED / 3 : 5);
@@ -3836,7 +3855,7 @@ void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uin
       {
         visited[y] |= (uint16_t)(1 << (15 - x)) & mask;
         ledDriver.clear();
-        for (uint8_t dy = 0; dy <= 9; dy++)
+        for (uint8_t dy = 0; dy <= 10; dy++)
         {
           for (uint8_t dx = 0; dx <= 10; dx++)
           {
@@ -3848,6 +3867,7 @@ void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uin
             if (dx == x && dy == y) ledDriver.setPixel(dx, dy, WHITE, brightness);
           }
         }
+        drawIndicatorLeds(screenBufferNew, brightness);
         ledDriver.show();
         handle_Webserver(__LINE__);
         delay(TRANSITION_SPEED / 3 > 5 ? TRANSITION_SPEED / 3 : 5);
@@ -3867,9 +3887,9 @@ void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[
 #endif
   transitionInProgress = true;
   ledDriver.clear();
-  uint8_t brightnessBuffer[10][12] = {};
+  uint8_t brightnessBuffer[11][12] = {};
 
-  for (uint8_t y = 0; y <= 9; y++)
+  for (uint8_t y = 0; y <= 10; y++)
   {
     for (uint8_t x = 0; x <= 11; x++)
     {
@@ -3878,7 +3898,7 @@ void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[
   }
   for (uint8_t i = 0; i < brightness; i++)
   {
-    for (uint8_t y = 0; y <= 9; y++)
+    for (uint8_t y = 0; y <= 10; y++)
     {
       if ( lastMode == MODE_DATE && mode == MODE_TIME )
       {
@@ -3918,45 +3938,42 @@ void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[
       }
     }
 
-    // Corner LEDs
     for (uint8_t y = 0; y <= 3; y++)
     {
       if (!(bitRead(screenBufferOld[y], 4)) && (bitRead(screenBufferNew[y], 4)))
       {
-        ledDriver.setPixel(110 + y, settings.mySettings.corner_color, brightnessBuffer[y][11]);
+        ledDriver.setPixel(112 + y * 2, settings.mySettings.corner_color, brightnessBuffer[y][11]);
       }
       else if ((bitRead(screenBufferOld[y], 4)) && !(bitRead(screenBufferNew[y], 4)))
       {
-        ledDriver.setPixel(110 + y, cornercolorold, brightnessBuffer[y][11]);
+        ledDriver.setPixel(112 + y * 2, cornercolorold, brightnessBuffer[y][11]);
       }
       else
       {
         if ( i < brightness / 2 )
         {
-          ledDriver.setPixel(110 + y, cornercolorold, brightnessBuffer[y][11]);
+          ledDriver.setPixel(112 + y * 2, cornercolorold, brightnessBuffer[y][11]);
         }
         else
         {
-          ledDriver.setPixel(110 + y, settings.mySettings.corner_color, brightnessBuffer[y][11]);
+          ledDriver.setPixel(112 + y * 2, settings.mySettings.corner_color, brightnessBuffer[y][11]);
         }
       }
     }
-
-    // Alarm LED
-#if defined(BUZZER) || defined(AUDIO_SOUND)
-#ifdef ALARM_LED_COLOR
-#ifdef ABUSE_CORNER_LED_FOR_ALARM
-    if (settings.mySettings.alarm1 || settings.mySettings.alarm2 || alarmTimerSet)
+    if (bitRead(screenBufferOld[4], 4) || bitRead(screenBufferNew[4], 4))
     {
-      ledDriver.setPixel(111, ALARM_LED_COLOR, brightnessBuffer[4][11]);
+      bool alarmColor = bitRead(screenBufferNew[4], 4)
+        ? (i >= brightness / 2 || !bitRead(screenBufferOld[1], 4))
+        : (i < brightness / 2 || !bitRead(screenBufferNew[1], 4));
+      uint8_t sharedColor = i < brightness / 2 ? cornercolorold : settings.mySettings.corner_color;
+#ifdef ALARM_LED_COLOR
+      if (alarmColor) sharedColor = ALARM_LED_COLOR;
+#else
+      if (alarmColor) sharedColor = color;
+#endif
+      ledDriver.setPixel(114, sharedColor, max(brightnessBuffer[1][11], brightnessBuffer[4][11]));
     }
-#else
-    ledDriver.setPixel(114, ALARM_LED_COLOR, brightnessBuffer[4][11]);
-#endif
-#else
-    ledDriver.setPixel(114, color, brightnessBuffer[4][11]);
-#endif
-#endif
+
     handle_Webserver(__LINE__);
     if ( mode == MODE_MOONPHASE )
     {
@@ -3969,8 +3986,7 @@ void writeScreenBufferFade(uint16_t screenBufferOld[], uint16_t screenBufferNew[
     ledDriver.show();
   }
   transitionInProgress = false;
-  colorold = color;
-  cornercolorold = settings.mySettings.corner_color;
+  writeScreenBuffer(screenBufferNew, color, brightness);
   if ( lastMode == MODE_DATE && mode == MODE_TIME )
   {
     lastMode = MODE_TIME;
@@ -4090,7 +4106,7 @@ void writeScreenBuffer(uint16_t screenBuffer[], uint8_t color, uint8_t brightnes
   Serial.printf("Color: %i CornerColor: %i\n", color, settings.mySettings.corner_color );
 #endif
   ledDriver.clear();
-  for (uint8_t y = 0; y <= 9; y++)
+  for (uint8_t y = 0; y <= 10; y++)
   {
     if ( mode == MODE_DATE && y > 4 ) color = LIGHTBLUE;
     for (uint8_t x = 0; x <= 10; x++)
@@ -4099,28 +4115,7 @@ void writeScreenBuffer(uint16_t screenBuffer[], uint8_t color, uint8_t brightnes
     }
   }
 
-  // Corner LEDs
-  for (uint8_t y = 0; y <= 3; y++)
-  {
-    if (bitRead(screenBuffer[y], 4)) ledDriver.setPixel(110 + y, settings.mySettings.corner_color, brightness);
-  }
-
-  // Alarm LED
-#if defined(BUZZER) || defined(AUDIO_SOUND)
-  if (bitRead(screenBuffer[4], 4))
-  {
-#ifdef ALARM_LED_COLOR
-#ifdef ABUSE_CORNER_LED_FOR_ALARM
-    if (settings.mySettings.alarm1 || settings.mySettings.alarm2 || alarmTimerSet) ledDriver.setPixel(111, ALARM_LED_COLOR, brightness);
-    else if (bitRead(screenBuffer[1], 4)) ledDriver.setPixel(111, settings.mySettings.corner_color, brightness);
-#else
-    ledDriver.setPixel(114, ALARM_LED_COLOR, brightness);
-#endif
-#else
-    ledDriver.setPixel(114, color, brightness);
-#endif
-  }
-#endif
+  drawIndicatorLeds(screenBuffer, brightness);
 
   ledDriver.show();
   colorold = color;
@@ -4851,11 +4846,12 @@ void debugScreenBuffer(uint16_t screenBuffer[])
     { 'D', 'R', 'E', 'I', 'P', 'M', 'J', 'V', 'I', 'E', 'R', ' ' },
     { 'S', 'E', 'C', 'H', 'S', 'N', 'L', 'A', 'C', 'H', 'T', ' ' },
     { 'S', 'I', 'E', 'B', 'E', 'N', 'Z', 'W', 'O', 'L', 'F', ' ' },
-    { 'Z', 'E', 'H', 'N', 'E', 'U', 'N', 'K', 'U', 'H', 'R', ' ' }
+    { 'Z', 'E', 'H', 'N', 'E', 'U', 'N', 'K', 'U', 'H', 'R', ' ' },
+    { '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', '.', ' ' }
   };
   //Serial.println("\033[0;0H"); // set cursor to 0, 0 position
   Serial.println(F(" -----------"));
-  for (uint8_t y = 0; y <= 9; y++)
+  for (uint8_t y = 0; y <= 10; y++)
   {
     Serial.print('|');
     for (uint8_t x = 0; x <= 10; x++)
@@ -4866,6 +4862,127 @@ void debugScreenBuffer(uint16_t screenBuffer[])
     Serial.println((bitRead(screenBuffer[y], 4) ? buchstabensalat[y][11] : ' '));
   }
   Serial.println(F(" -----------"));
+}
+
+void sendDebugWordOption(const String& selectedWord, const char* key, const char* label)
+{
+  String option = F("<option value=\"");
+  option += key;
+  option += '"';
+  if (selectedWord == key) option += F(" selected");
+  option += '>';
+  option += label;
+  option += F("</option>");
+  webServer.sendContent(option);
+}
+
+void debugMatrixPage()
+{
+  if (webServer.arg("exit") == "1")
+  {
+    debugMatrixActive = false;
+    screenBufferNeedsUpdate = true;
+    callRoot();
+    return;
+  }
+
+  String selectedWord = webServer.arg("word");
+  if (selectedWord.length())
+  {
+    uint16_t matrix[11] = {};
+    bool wordFound = false;
+#if defined(FRONTCOVER_DE_DE) || defined(FRONTCOVER_DE_SW) || defined(FRONTCOVER_DE_BA) || defined(FRONTCOVER_DE_SA)
+    if (selectedWord == F("DE_ESIST")) { DE_ESIST; wordFound = true; }
+    else if (selectedWord == F("DE_VOR")) { DE_VOR; wordFound = true; }
+    else if (selectedWord == F("DE_NACH")) { DE_NACH; wordFound = true; }
+    else if (selectedWord == F("DE_FUENF")) { DE_FUENF; wordFound = true; }
+    else if (selectedWord == F("DE_ZEHN")) { DE_ZEHN; wordFound = true; }
+    else if (selectedWord == F("DE_VIERTEL")) { DE_VIERTEL; wordFound = true; }
+    else if (selectedWord == F("DE_ZWANZIG")) { DE_ZWANZIG; wordFound = true; }
+    else if (selectedWord == F("DE_HALB")) { DE_HALB; wordFound = true; }
+    else if (selectedWord == F("DE_DREIVIERTEL")) { DE_DREIVIERTEL; wordFound = true; }
+    else if (selectedWord == F("DE_UHR")) { DE_UHR; wordFound = true; }
+    else if (selectedWord == F("DE_AM")) { DE_AM; wordFound = true; }
+    else if (selectedWord == F("DE_PM")) { DE_PM; wordFound = true; }
+    else if (selectedWord == F("DE_H_EIN")) { DE_H_EIN; wordFound = true; }
+    else if (selectedWord == F("DE_H_EINS")) { DE_H_EINS; wordFound = true; }
+    else if (selectedWord == F("DE_H_ZWEI")) { DE_H_ZWEI; wordFound = true; }
+    else if (selectedWord == F("DE_H_DREI")) { DE_H_DREI; wordFound = true; }
+    else if (selectedWord == F("DE_H_VIER")) { DE_H_VIER; wordFound = true; }
+    else if (selectedWord == F("DE_H_FUENF")) { DE_H_FUENF; wordFound = true; }
+    else if (selectedWord == F("DE_H_SECHS")) { DE_H_SECHS; wordFound = true; }
+    else if (selectedWord == F("DE_H_SIEBEN")) { DE_H_SIEBEN; wordFound = true; }
+    else if (selectedWord == F("DE_H_ACHT")) { DE_H_ACHT; wordFound = true; }
+    else if (selectedWord == F("DE_H_NEUN")) { DE_H_NEUN; wordFound = true; }
+    else if (selectedWord == F("DE_H_ZEHN")) { DE_H_ZEHN; wordFound = true; }
+    else if (selectedWord == F("DE_H_ELF")) { DE_H_ELF; wordFound = true; }
+    else if (selectedWord == F("DE_H_ZWOELF")) { DE_H_ZWOELF; wordFound = true; }
+#endif
+    if (!wordFound)
+    {
+      webServer.send(400, TEXT_PLAIN, F("Unbekanntes Wort fuer das konfigurierte Zifferblatt"));
+      return;
+    }
+
+    memcpy(debugMatrixBuffer, matrix, sizeof(debugMatrixBuffer));
+    debugMatrixActive = true;
+    screenBufferNeedsUpdate = true;
+  }
+  else if (debugMatrixActive)
+  {
+    debugMatrixActive = false;
+    screenBufferNeedsUpdate = true;
+  }
+
+  webServer.setContentLength(CONTENT_LENGTH_UNKNOWN);
+  webServer.send(200, TEXT_HTML,
+    F("<!doctype html><html><head><meta charset=\"UTF-8\">"
+      "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
+      "<title>Debug-Matrix</title><style>"
+      "body{font-family:sans-serif;text-align:center;color:#333}"
+      "select,button{font-size:1.1em;padding:.5em;margin:.5em}"
+      "</style></head><body><h2>Debug-Matrix</h2>"
+      "<p>Ein Wort auswaehlen, um es auf dem Zifferblatt anzuzeigen.</p>"
+      "<form action=\"/debugMatrix\" method=\"get\"><select name=\"word\" onchange=\"this.form.submit()\">"
+      "<option value=\"\">-- Wort waehlen --</option>"));
+
+#if defined(FRONTCOVER_DE_DE) || defined(FRONTCOVER_DE_SW) || defined(FRONTCOVER_DE_BA) || defined(FRONTCOVER_DE_SA)
+  webServer.sendContent(F("<optgroup label=\"Zeitwoerter\">"));
+  sendDebugWordOption(selectedWord, "DE_ESIST", "ES IST");
+  sendDebugWordOption(selectedWord, "DE_VOR", "VOR");
+  sendDebugWordOption(selectedWord, "DE_NACH", "NACH");
+  sendDebugWordOption(selectedWord, "DE_UHR", "UHR");
+  sendDebugWordOption(selectedWord, "DE_AM", "AM");
+  sendDebugWordOption(selectedWord, "DE_PM", "PM");
+  webServer.sendContent(F("</optgroup><optgroup label=\"Minutenwoerter\">"));
+  sendDebugWordOption(selectedWord, "DE_FUENF", "FUENF");
+  sendDebugWordOption(selectedWord, "DE_ZEHN", "ZEHN");
+  sendDebugWordOption(selectedWord, "DE_VIERTEL", "VIERTEL");
+  sendDebugWordOption(selectedWord, "DE_ZWANZIG", "ZWANZIG");
+  sendDebugWordOption(selectedWord, "DE_HALB", "HALB");
+  sendDebugWordOption(selectedWord, "DE_DREIVIERTEL", "DREIVIERTEL");
+  webServer.sendContent(F("</optgroup><optgroup label=\"Stundenwoerter\">"));
+  sendDebugWordOption(selectedWord, "DE_H_EIN", "EIN");
+  sendDebugWordOption(selectedWord, "DE_H_EINS", "EINS");
+  sendDebugWordOption(selectedWord, "DE_H_ZWEI", "ZWEI");
+  sendDebugWordOption(selectedWord, "DE_H_DREI", "DREI");
+  sendDebugWordOption(selectedWord, "DE_H_VIER", "VIER");
+  sendDebugWordOption(selectedWord, "DE_H_FUENF", "FUENF");
+  sendDebugWordOption(selectedWord, "DE_H_SECHS", "SECHS");
+  sendDebugWordOption(selectedWord, "DE_H_SIEBEN", "SIEBEN");
+  sendDebugWordOption(selectedWord, "DE_H_ACHT", "ACHT");
+  sendDebugWordOption(selectedWord, "DE_H_NEUN", "NEUN");
+  sendDebugWordOption(selectedWord, "DE_H_ZEHN", "ZEHN");
+  sendDebugWordOption(selectedWord, "DE_H_ELF", "ELF");
+  sendDebugWordOption(selectedWord, "DE_H_ZWOELF", "ZWOELF");
+  webServer.sendContent(F("</optgroup>"));
+#endif
+
+  webServer.sendContent(F("</select></form>"
+      "<p>Auswahl wird direkt auf den LEDs angezeigt, bis du zur Uhr zurueckgehst.</p>"
+      "<button onclick=\"window.location.href='/debugMatrix?exit=1'\">Uhr anzeigen</button>"
+      "</body></html>"));
+  webServer.sendContent("");
 }
 #endif
 
@@ -5042,8 +5159,12 @@ void setupWebServer()
 #endif
     webServer.send(200, TEXT_PLAIN, F("OK"));
   });
-  webServer.on(F("/commitSettings"), handleCommitSettings);
+  webServer.on(F("/commitSettings"), HTTP_POST, handleCommitSettings);
+  webServer.on(F("/commitSettings"), HTTP_GET, handleCommitSettings);
   webServer.on(F("/debugClock"), debugClock);
+#ifdef DEBUG_MATRIX
+  webServer.on(F("/debugMatrix"), debugMatrixPage);
+#endif
 #ifdef AUDIO_SOUND
   webServer.on(F("/AudioTest"), AudioTest);
   webServer.on(F("/PlayAudio"), PlayAudio);
@@ -5543,6 +5664,9 @@ void handleRoot()
   // Abschnitt Info Button
   message += F("<hr>\n");
   message += F("<button id=\"Infobutton\" title=\"Info\" name=\"Info\" onclick=\"window.location.href='/debugClock'\">Info</button>");
+#ifdef DEBUG_MATRIX
+  message += F("<button title=\"Debug-Matrix\" onclick=\"window.location.href='/debugMatrix'\">Debug-Matrix</button>");
+#endif
   message += F("</span>");
   //##################### sende Temp Diagramm html Teil 5
   webServer.sendContent(message);
@@ -6010,7 +6134,7 @@ void handleButtonSettings()
   message = "";
   delay(0);
   // ###################################################################
-  message += F("<form action=\"/commitSettings\">\n"
+  message += F("<form action=\"/commitSettings\" method=\"post\">\n"
                "<table>\n");
   // ------------------------------------------------------------------------
 #if defined(BUZZER) || defined(AUDIO_SOUND)
@@ -7387,6 +7511,7 @@ void handleCommitSettings()
       case 15: settings.mySettings.transition = TRANSITION_MITTE_LINKSHERUM;   break;
       case 16: settings.mySettings.transition = TRANSITION_QUADRATE;   break;
       case 17: settings.mySettings.transition = TRANSITION_KREISE;   break;
+      case 18: settings.mySettings.transition = TRANSITION_SNAKE;   break;
 
       case 20: settings.mySettings.transition = TRANSITION_ALLE_NACHEINANDER;   break;
       case 21: settings.mySettings.transition = TRANSITION_RANDOM;   break;
@@ -7480,16 +7605,12 @@ void handleCommitSettings()
     settings.mySettings.highscore[BRICKS] = highscore[BRICKS];
     settings.mySettings.highscore[VIERGEWINNT] = highscore[VIERGEWINNT];
   }
-  if ( webServer.args() < 10 )
+  if (!settings.saveToEEPROM())
   {
-    webServer.send(200, TEXT_PLAIN, F("Parameter gesetzt!"));
+    webServer.send(500, TEXT_PLAIN, F("Fehler: Einstellungen konnten nicht im EEPROM gespeichert werden."));
+    return;
   }
-  else
-  {
-    // Sichern der Einstellungen
-    settings.saveToEEPROM();
-    callRoot();
-  }
+  callRoot();
   ldr_update = true;
   screenBufferNeedsUpdate = true;
 }
@@ -8005,15 +8126,7 @@ bool showAnimation(uint8_t brightness)
   uint8_t green;
   uint8_t blue;
   //  unsigned long aktmillis = millis();
-  // beim ersten Frame in der ersten loop die Corner LEDs löschen
-  if (  ! akt_aniframe && ! akt_aniloop )
-  {
-    for (uint8_t cp = 0; cp <= 3; cp++)
-    {
-      ledDriver.setPixelRGB(110 + cp, 0, 0, 0);
-    }
-    if ( myanimation.laufmode < 2 ) frame_fak = 1;
-  }
+  if ( !akt_aniframe && !akt_aniloop && myanimation.laufmode < 2 ) frame_fak = 1;
 
   if ( akt_aniloop >= myanimation.loops )
   {
@@ -8028,7 +8141,7 @@ bool showAnimation(uint8_t brightness)
     Serial.println("Start Animation: " + String(myanimation.name) + " Loop: " +  String(akt_aniloop) + " Frame: " + String(akt_aniframe) );
 #endif
 
-    for ( uint8_t z = 0; z <= 9; z++)
+    for ( uint8_t z = 0; z <= 10; z++)
     {
       for ( uint8_t x = 0; x <= 10; x++)
       {
@@ -8098,22 +8211,6 @@ bool showAnimation(uint8_t brightness)
   }
 
 }
-// Set Corner Pixel
-void setCornerPixel(uint32_t colornum_in)
-{
-  uint8_t red;
-  uint8_t green;
-  uint8_t blue;
-  red = num_to_color(colornum_in).red * brightness * 0.0039;
-  green = num_to_color(colornum_in).green * brightness * 0.0039;
-  blue = num_to_color(colornum_in).blue * brightness * 0.0039;
-  for (uint8_t cp = 0; cp <= 3; cp++)
-  {
-    ledDriver.setPixelRGB(110 + cp, red, green, blue);
-  }
-  ledDriver.show();
-}
-
 // Zeige den aktuellen Frame während MakeAnimation an.
 void showMakeAnimation(uint8_t brightness)
 {
@@ -8123,7 +8220,7 @@ void showMakeAnimation(uint8_t brightness)
 #ifdef  DEBUG_ANIMATION
   Serial.println("Make Animation: " + String(myanimation.name) + " Frame: " + String(akt_aniframe) );
 #endif
-  for ( uint8_t z = 0; z <= 9; z++)
+  for ( uint8_t z = 0; z <= 10; z++)
   {
     for ( uint8_t x = 0; x <= 10; x++)
     {
@@ -8228,7 +8325,7 @@ void startmakeAnimation()
   mode = MODE_MAKEANIMATION;
   screenBufferNeedsUpdate = true;
   // fülle die Zwischenablage mit dem ersten Frame
-  for ( uint8_t z = 0; z <= 9; z++)
+  for ( uint8_t z = 0; z <= 10; z++)
   {
     for ( uint8_t x = 0; x <= 10; x++)
     {
@@ -8285,11 +8382,6 @@ void handlemakeAnimation()
       if ( webargname == "frame" ) akt_aniframe = webargvalue.toInt();
       if ( webargname == "loops" ) myanimation.loops = webargvalue.toInt();
       if ( webargname == "laufmode" ) myanimation.laufmode = webargvalue.toInt();
-      if ( webargname == "aktivfarbe" )
-      {
-        wert = "#" + webargvalue;
-        setCornerPixel(string_to_num(wert));
-      }
       if ( webargname == "palette" )
       {
         typ = webargvalue.substring(0, webargvalue.indexOf(":"));
@@ -8301,7 +8393,6 @@ void handlemakeAnimation()
         //         Serial.printf("PALIDX: %i \n",palidx);
         //         Serial.println(String(palidx) + " = " + wert );
         anipalette[palidx] = string_to_num(wert);
-        setCornerPixel(string_to_num(wert));
         //         Serial.printf ("anipalette %i = %i\n",palidx,anipalette[palidx]);
       }
       if ( webargname == "delay" )
@@ -8321,7 +8412,7 @@ void handlemakeAnimation()
       }
       if ( webargname == "copyframe" )
       {
-        for ( uint8_t z = 0; z <= 9; z++)
+        for ( uint8_t z = 0; z <= 10; z++)
         {
           for ( uint8_t x = 0; x <= 10; x++)
           {
@@ -8334,7 +8425,7 @@ void handlemakeAnimation()
       }
       if ( webargname == "pasteframe" )
       {
-        for ( uint8_t z = 0; z <= 9; z++)
+        for ( uint8_t z = 0; z <= 10; z++)
         {
           for ( uint8_t x = 0; x <= 10; x++)
           {

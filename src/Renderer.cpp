@@ -2250,13 +2250,13 @@ void Renderer::unsetPixelInScreenBuffer(uint8_t x, uint8_t y, uint16_t matrix[])
 // clear screenbuffer
 void Renderer::clearScreenBuffer(uint16_t matrix[])
 {
-	for (uint8_t i = 0; i <= 9; i++)
+	for (uint8_t i = 0; i <= 10; i++)
 		matrix[i] = 0b0000000000000000;
 }
 
 // switch all LEDs in screenbuffer on
 void Renderer::setAllScreenBuffer(uint16_t matrix[])
 {
-	for (uint8_t i = 0; i <= 9; i++)
+	for (uint8_t i = 0; i <= 10; i++)
 		matrix[i] = 0b1111111111111111;
 }

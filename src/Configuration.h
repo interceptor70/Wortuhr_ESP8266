@@ -182,7 +182,7 @@
 
 #define SINGLEMODE_MIT_SOUND                  // Wenn z.B. der Mond im Webinterface angeklickt wird kommt die Mondanimation mit oder ohne Ansage 
 
-#define STARTUPSOUNDLEVEL 30                  // Startlautstärke 1-100
+#define STARTUPSOUNDLEVEL 80                  // Startlautstärke 1-100
 #define AUDIO_EQUALIZER DFPLAYER_EQ_NORMAL    // Einstellungen Equalizer: DFPLAYER_EQ_NORMAL,DFPLAYER_EQ_POP,DFPLAYER_EQ_ROCK,DFPLAYER_EQ_JAZZ,DFPLAYER_EQ_CLASSIC,DFPLAYER_EQ_BASS
 
 #define BUZZTIME_ALARM_1 10                   // wie lange der Alarm1 an ist
@@ -328,13 +328,13 @@
 //###################################################################
 
 
-#define NUMPIXELS 115                       // mit Alarm LED
+#define NUMPIXELS 121                       // 11x11 Matrix
 //#define NUMPIXELS 114                       // ohne Alarm LED
 
 // Das LED Layout (Siehe in LedDriver.cpp):
-//#define LED_LAYOUT_HORIZONTAL_1
+#define LED_LAYOUT_HORIZONTAL_1
 //#define LED_LAYOUT_HORIZONTAL_2         // B
-#define LED_LAYOUT_HORIZONTAL_3          // C (260x260)
+//#define LED_LAYOUT_HORIZONTAL_3          // C (260x260)
 //#define LED_LAYOUT_VERTICAL_1
 //#define LED_LAYOUT_VERTICAL_2
 //#define LED_LAYOUT_VERTICAL_3           // A (390x390)
