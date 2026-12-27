@@ -1,3 +1,13 @@
+### Übergänge
+
+In den Einstellungen stehen zusätzlich Herzschlag, Feuerwerk, Radar-Scanner,
+Tetris-Drop, Sanduhr, Pixel-Zerfall, Magic Carpet Ringe, Space Invaders,
+Pac-Man, Breakout, Centipede, Frogger, Pong und Q*bert zur Auswahl. Sie werden auch bei
+„nacheinander“ und „Zufall“ berücksichtigt. Bisher gespeicherte Einstellungen
+für diese beiden Sammelmodi werden beim ersten Start automatisch übernommen.
+Mit dem Test-Button neben der Übergangsauswahl lässt sich der ausgewählte
+Effekt ohne Speichern abspielen; bei den Sammelmodi wird ein Effekt zufällig
+ausgewählt.
 
 * ESP8266 Board Version >= 3.0.2    
 

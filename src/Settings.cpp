@@ -105,11 +105,25 @@ void Settings::loadFromEEPROM()
 
     // Version / Magic prüfen
     if (mySettings.magicNumber != SETTINGS_MAGIC_NUMBER ||
-        mySettings.version != SETTINGS_VERSION)
+        (mySettings.version != 2 && mySettings.version != 3 && mySettings.version != 4 &&
+         mySettings.version != SETTINGS_VERSION))
     {
         Serial.println(F("Settings version/magic mismatch – resetting"));
         resetToDefault();
         return;
+    }
+
+    if (mySettings.version != SETTINGS_VERSION) {
+        if ((mySettings.version == 2 && mySettings.transition == 20) ||
+            (mySettings.version == 3 && mySettings.transition == 26) ||
+            (mySettings.version == 4 && mySettings.transition == 30))
+            mySettings.transition = TRANSITION_ALLE_NACHEINANDER;
+        else if ((mySettings.version == 2 && mySettings.transition == 21) ||
+                 (mySettings.version == 3 && mySettings.transition == 27) ||
+                 (mySettings.version == 4 && mySettings.transition == 31))
+            mySettings.transition = TRANSITION_RANDOM;
+        mySettings.version = SETTINGS_VERSION;
+        if (!saveToEEPROM()) Serial.println(F("ERROR: Could not save migrated settings"));
     }
 
 #ifdef DEBUG

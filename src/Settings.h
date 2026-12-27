@@ -13,7 +13,7 @@
 #include "Modes.h"
 
 #define SETTINGS_MAGIC_NUMBER 0x14
-#define SETTINGS_VERSION 2
+#define SETTINGS_VERSION 5
 
 
 class Settings

@@ -5,6 +5,21 @@ Languages.h
 #ifndef LANGUAGES_H
 #define LANGUAGES_H
 
+#define LANG_TRANSITION_19 "Herzschlag"
+#define LANG_TRANSITION_20 "Feuerwerk"
+#define LANG_TRANSITION_21 "Radar-Scanner"
+#define LANG_TRANSITION_22 "Tetris-Drop"
+#define LANG_TRANSITION_23 "Sanduhr"
+#define LANG_TRANSITION_24 "Pixel-Zerfall"
+#define LANG_TRANSITION_25 "Magic Carpet Ringe"
+#define LANG_TRANSITION_26 "Space Invaders"
+#define LANG_TRANSITION_27 "Pac-Man"
+#define LANG_TRANSITION_28 "Breakout"
+#define LANG_TRANSITION_29 "Centipede"
+#define LANG_TRANSITION_30 "Frogger"
+#define LANG_TRANSITION_31 "Pong"
+#define LANG_TRANSITION_32 "Q*bert"
+
 //########################################################################################################################
 // ENGLISCH
 //########################################################################################################################

@@ -255,6 +255,7 @@ bool aktntptime = false;
 uint16_t matrix[11] = {};
 uint16_t matrixOld[11] = {};
 boolean screenBufferNeedsUpdate = true;
+int16_t pendingTransitionTest = -1;
 bool wortuhrinit = true;
 #ifdef DEBUG_MATRIX
 uint16_t debugMatrixBuffer[11] = {};
@@ -867,6 +868,28 @@ void loop()
   aktHour = hour();
   aktMinute = minute();
   aktSecond = second();
+
+  if (pendingTransitionTest >= 0)
+  {
+    uint8_t testTr = pendingTransitionTest;
+    pendingTransitionTest = -1;
+    uint16_t testOld[11];
+    uint16_t testNew[11] = {};
+    memcpy(testOld, matrix, sizeof(testOld));
+    renderer.setTime(aktHour, aktMinute, testNew);
+    renderer.setCorners(aktMinute, testNew);
+    if (!settings.mySettings.itIs && ((aktMinute / 5) % 6)) renderer.clearEntryWords(testNew);
+#ifdef ALARM_LED_COLOR
+#if defined(BUZZER) || defined(AUDIO_SOUND)
+    if (settings.mySettings.alarm1 || settings.mySettings.alarm2 || alarmTimerSet) renderer.setAlarmLed(testNew);
+#endif
+#endif
+    runTransition(testTr, testOld, testNew, settings.mySettings.color, brightness);
+    if (mode == MODE_TIME && !screenBufferNeedsUpdate)
+      memcpy(matrix, testNew, sizeof(matrix));
+    else
+      screenBufferNeedsUpdate = true;
+  }
 
 #ifdef DDP_ENABLED
   // DDP-Daten (z.B. von LedFx) empfangen und ggf. automatisch auf Display-Modus umschalten
@@ -2659,48 +2682,7 @@ void loop()
               akt_transition = akt_transition_old;
             }
 
-            if (akt_transition == TRANSITION_NORMAL)
-              writeScreenBuffer(matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVEUP)
-              moveScreenBufferUp(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVEDOWN)
-              moveScreenBufferDown(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVELEFT)
-              moveScreenBufferLeft(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVERIGHT)
-              moveScreenBufferRight(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVELEFTDOWN)
-              moveScreenBufferLeftDown(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVERIGHTDOWN)
-              moveScreenBufferRightDown(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MOVECENTER)
-              moveScreenBufferCenter(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_FADE)
-              writeScreenBufferFade(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_FARBENMEER)
-              farbenmeer(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_MATRIX)
-              matrix_regen(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_SPIRALE_LINKS)
-              moveSeriell(matrixOld, matrix, settings.mySettings.color, brightness, SPIRALE_LINKS);
-            else if (akt_transition == TRANSITION_ZEILENWEISE)
-              moveSeriell(matrixOld, matrix, settings.mySettings.color, brightness, ZEILENWEISE);
-            else if (akt_transition == TRANSITION_SPIRALE_RECHTS)
-              moveSeriell(matrixOld, matrix, settings.mySettings.color, brightness, SPIRALE_RECHTS);
-            else if (akt_transition == TRANSITION_MITTE_LINKSHERUM)
-              moveSeriell(matrixOld, matrix, settings.mySettings.color, brightness, MITTE_LINKSHERUM);
-            else if (akt_transition == TRANSITION_REGENBOGEN)
-              regenbogen(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_QUADRATE)
-              quadrate(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_KREISE)
-              kreise(matrixOld, matrix, settings.mySettings.color, brightness);
-            else if (akt_transition == TRANSITION_SNAKE)
-              snakeTransition(matrixOld, matrix, settings.mySettings.color, brightness);
-            else
-            {
-              writeScreenBuffer(matrix, settings.mySettings.color, brightness);
-            }
+            runTransition(akt_transition, matrixOld, matrix, settings.mySettings.color, brightness);
           }
         }
 
@@ -2944,6 +2926,46 @@ void loop()
 /******************************************************************************
   Transitions
 ******************************************************************************/
+
+void runTransition(uint8_t transition, uint16_t oldBuffer[], uint16_t newBuffer[], uint8_t color, uint8_t brightness)
+{
+  switch (transition)
+  {
+    case TRANSITION_FARBENMEER: farbenmeer(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVEUP: moveScreenBufferUp(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVEDOWN: moveScreenBufferDown(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVELEFT: moveScreenBufferLeft(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVERIGHT: moveScreenBufferRight(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVELEFTDOWN: moveScreenBufferLeftDown(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVERIGHTDOWN: moveScreenBufferRightDown(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MOVECENTER: moveScreenBufferCenter(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_FADE: writeScreenBufferFade(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MATRIX: matrix_regen(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_SPIRALE_LINKS: moveSeriell(oldBuffer, newBuffer, color, brightness, SPIRALE_LINKS); break;
+    case TRANSITION_SPIRALE_RECHTS: moveSeriell(oldBuffer, newBuffer, color, brightness, SPIRALE_RECHTS); break;
+    case TRANSITION_ZEILENWEISE: moveSeriell(oldBuffer, newBuffer, color, brightness, ZEILENWEISE); break;
+    case TRANSITION_REGENBOGEN: regenbogen(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MITTE_LINKSHERUM: moveSeriell(oldBuffer, newBuffer, color, brightness, MITTE_LINKSHERUM); break;
+    case TRANSITION_QUADRATE: quadrate(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_KREISE: kreise(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_SNAKE: snakeTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_PULSE: pulseTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_FIREWORK: fireworkTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_RADAR: radarTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_TETRIS: tetrisTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_HOURGLASS: hourglassTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_DISINTEGRATE: disintegrateTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_MAGIC_CARPET: magicCarpetTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_SPACE_INVADERS: spaceInvadersTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_PACMAN: pacmanTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_BREAKOUT: breakoutTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_CENTIPEDE: centipedeTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_FROGGER: froggerTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_PONG: pongTransition(oldBuffer, newBuffer, color, brightness); break;
+    case TRANSITION_QBERT: qbertTransition(oldBuffer, newBuffer, color, brightness); break;
+    default: writeScreenBuffer(newBuffer, color, brightness); break;
+  }
+}
 
 // Die zweite Minuten-LED zeigt bei aktivem Alarm dessen Farbe.
 void drawIndicatorLeds(const uint16_t screenBuffer[], uint8_t brightness)
@@ -3876,6 +3898,634 @@ void snakeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uin
   }
 
   transitionInProgress = false;
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void showTransitionFrame(const uint16_t screenBuffer[], uint8_t brightness, unsigned long frameDelay)
+{
+  drawIndicatorLeds(screenBuffer, brightness);
+  ledDriver.show();
+  handle_Webserver(__LINE__);
+  delay(frameDelay);
+}
+
+void drawRetroBuffer(const uint16_t buffer[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t y = 0; y < 11; y++)
+    for (uint8_t x = 0; x < 11; x++)
+      if (bitRead(buffer[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
+}
+
+void centipedeTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pixels[11] = {};
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+    int8_t segmentX[7] = {-1, -1, -1, -1, -1, -1, -1};
+    int8_t segmentY[7] = {};
+    bool reverse = false;
+
+    ledDriver.clear();
+    drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+    ledDriver.setPixel(0, 0, phase == 0 ? RED : WHITE, brightness);
+    showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+
+    for (int y = 0; y < 11; y++)
+    {
+      if ((source[y] & 0xFFE0) == 0) continue;
+      for (int step = 0; step < 11; step++)
+      {
+        int x = reverse ? 10 - step : step;
+        uint16_t mask = (uint16_t)1 << (15 - x);
+        if (phase == 0) pixels[y] &= ~mask;
+        else pixels[y] |= source[y] & mask;
+        for (int i = 6; i > 0; i--)
+        {
+          segmentX[i] = segmentX[i - 1];
+          segmentY[i] = segmentY[i - 1];
+        }
+        segmentX[0] = x;
+        segmentY[0] = y;
+        ledDriver.clear();
+        drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+        for (int i = 6; i >= 0; i--)
+          if (segmentX[i] >= 0)
+            ledDriver.setPixel(segmentX[i], segmentY[i],
+                               i == 0 ? (phase == 0 ? RED : WHITE) :
+                               (phase == 0 ? (i % 2 ? GREEN : YELLOW) : (i % 2 ? CYAN : MAGENTA)),
+                               brightness);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+      }
+      reverse = !reverse;
+    }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void froggerTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    for (int step = 0; step <= 11; step++)
+    {
+      ledDriver.clear();
+      for (int y = 0; y < 11; y++)
+      {
+        int shift = phase == 0 ? step : 11 - step;
+        if (y % 2 != 0) shift = -shift;
+        for (int x = 0; x < 11; x++)
+        {
+          int destX = x + shift;
+          if (destX >= 0 && destX < 11 && bitRead(source[y], 15 - x))
+            ledDriver.setPixel(destX, y, phase == 0 ? colorold : color, brightness);
+        }
+      }
+      int frogY = phase == 0 ? max(0, 10 - step) : min(10, step);
+      ledDriver.setPixel(5, frogY, GREEN, brightness);
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 2));
+    }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void pongFrame(int x, int y, uint16_t pending[], uint16_t pixels[], uint8_t phase,
+               uint8_t color, uint8_t brightness, const uint16_t indicators[])
+{
+  uint16_t mask = (uint16_t)1 << (15 - x);
+  if (pending[y] & mask)
+  {
+    pending[y] &= ~mask;
+    if (phase == 0) pixels[y] &= ~mask;
+    else pixels[y] |= mask;
+  }
+  ledDriver.clear();
+  drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+  int paddleY = constrain(y, 1, 9);
+  for (int py = paddleY - 1; py <= paddleY + 1; py++)
+  {
+    ledDriver.setPixel(0, py, WHITE, brightness);
+    ledDriver.setPixel(10, py, WHITE, brightness);
+  }
+  ledDriver.setPixel(x, y, WHITE, brightness);
+  showTransitionFrame(indicators, brightness, max(5, TRANSITION_SPEED / 8));
+}
+
+void pongTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  int ballX = 0, ballY = 0, dx = 1, dy = 1;
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pending[11], pixels[11] = {};
+    memcpy(pending, source, sizeof(pending));
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+
+    for (int step = 0; step < 120; step++)
+    {
+      pongFrame(ballX, ballY, pending, pixels, phase, color, brightness, screenBufferNew);
+      if (ballX + dx < 0 || ballX + dx > 10) dx = -dx;
+      if (ballY + dy < 0 || ballY + dy > 10) dy = -dy;
+      ballX += dx;
+      ballY += dy;
+    }
+
+    // A diagonal ball path visits only one checkerboard parity; sweep the rest.
+    while (ballX != 0 || ballY != 0)
+    {
+      if (ballX > 0) ballX--;
+      else ballY--;
+      pongFrame(ballX, ballY, pending, pixels, phase, color, brightness, screenBufferNew);
+    }
+    for (int y = 0; y < 11; y++)
+      for (int step = 0; step < 11; step++)
+      {
+        ballX = y % 2 == 0 ? step : 10 - step;
+        ballY = y;
+        pongFrame(ballX, ballY, pending, pixels, phase, color, brightness, screenBufferNew);
+      }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void qbertTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pixels[11] = {};
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+    for (int diagonal = 0; diagonal <= 20; diagonal++)
+    {
+      int first = max(0, diagonal - 10);
+      int last = min(10, diagonal);
+      for (int step = 0; step <= last - first; step++)
+      {
+        int x = diagonal % 2 == 0 ? first + step : last - step;
+        int y = diagonal - x;
+        uint16_t mask = (uint16_t)1 << (15 - x);
+        if (phase == 0) pixels[y] &= ~mask;
+        else pixels[y] |= source[y] & mask;
+        for (int flash = 0; flash < 2; flash++)
+        {
+          ledDriver.clear();
+          drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+          ledDriver.setPixel(x, y, ORANGE, flash == 0 ? brightness : brightness / 3);
+          showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 8));
+        }
+      }
+    }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void magicCarpetTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t passed[11] = {};
+    float centerX[4], centerY[4];
+    for (int frame = 0; frame < 80; frame++)
+    {
+      if (frame % 10 == 0 && frame < 40)
+      {
+        int ring = frame / 10;
+        float path = (phase * 40 + frame) * 0.1f;
+        centerX[ring] = 5.0f + sinf(path) * 2.5f;
+        centerY[ring] = 5.0f + cosf(path * 0.7f) * 2.0f;
+      }
+      ledDriver.clear();
+      for (uint8_t y = 0; y < 11; y++)
+        for (uint8_t x = 0; x < 11; x++)
+        {
+          uint8_t ringColor = YELLOW, ringBrightness = 0;
+          bool onRing = false;
+          for (int ring = 0; ring < 4 && frame >= ring * 10; ring++)
+          {
+            float age = frame - ring * 10;
+            float radius = age * 0.15f + age * age * 0.005f;
+            float dx = x - centerX[ring], dy = y - centerY[ring];
+            float distance = sqrtf(dx * dx + dy * dy);
+            if (distance <= radius) passed[y] |= (uint16_t)1 << (15 - x);
+            if (radius <= 13.0f && fabsf(distance - radius) < 0.55f)
+            {
+              onRing = true;
+              ringColor = radius < 4.0f ? ORANGE : YELLOW;
+              ringBrightness = (uint16_t)brightness * (40 + (int)(radius * 60 / 13)) / 100;
+            }
+          }
+          bool crossed = bitRead(passed[y], 15 - x);
+          if (bitRead(source[y], 15 - x) && (phase == 0 ? !crossed : crossed))
+            ledDriver.setPixel(x, y, phase == 0 ? colorold : color, brightness);
+          if (onRing) ledDriver.setPixel(x, y, ringColor, ringBrightness);
+        }
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+    }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void spaceInvadersTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pixels[11] = {};
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+    int actorX = 0;
+    while (true)
+    {
+      int targetX = -1, targetY = -1, bestDistance = 12;
+      for (int x = 0; x < 11; x++)
+        for (int row = 0; row < 11; row++)
+        {
+          int y = phase == 0 ? 10 - row : row;
+          bool target = bitRead(source[y], 15 - x) &&
+                        (phase == 0 ? bitRead(pixels[y], 15 - x) : !bitRead(pixels[y], 15 - x));
+          if (target)
+          {
+            if (abs(x - actorX) < bestDistance)
+            {
+              bestDistance = abs(x - actorX);
+              targetX = x;
+              targetY = y;
+            }
+            break;
+          }
+        }
+      if (targetX < 0) break;
+      while (actorX != targetX)
+      {
+        actorX += actorX < targetX ? 1 : -1;
+        ledDriver.clear();
+        drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+        ledDriver.setPixel(actorX, phase == 0 ? 10 : 0, phase == 0 ? GREEN : MAGENTA, brightness);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 8));
+      }
+      int startY = phase == 0 ? 10 : 0;
+      int direction = phase == 0 ? -1 : 1;
+      for (int shotY = startY; ; shotY += direction)
+      {
+        ledDriver.clear();
+        drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+        ledDriver.setPixel(actorX, startY, phase == 0 ? GREEN : MAGENTA, brightness);
+        ledDriver.setPixel(actorX, shotY, shotY == targetY ? WHITE : (phase == 0 ? RED : CYAN), brightness);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 8));
+        if (shotY == targetY) break;
+      }
+      uint16_t mask = (uint16_t)1 << (15 - targetX);
+      if (phase == 0) pixels[targetY] &= ~mask;
+      else pixels[targetY] |= mask;
+    }
+    if (phase == 1)
+      for (; actorX <= 10; actorX++)
+      {
+        ledDriver.clear();
+        drawRetroBuffer(pixels, color, brightness);
+        ledDriver.setPixel(actorX, 0, MAGENTA, brightness);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 8));
+      }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void pacmanTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pixels[11] = {};
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+    bool reverse = false;
+    for (int y = 0; y < 11; y++)
+    {
+      if ((source[y] & 0xFFE0) == 0) continue;
+      for (int step = 0; step < 11; step++)
+      {
+        int x = reverse ? 10 - step : step;
+        uint16_t mask = (uint16_t)1 << (15 - x);
+        if (phase == 0) pixels[y] &= ~mask;
+        else pixels[y] |= source[y] & mask;
+        ledDriver.clear();
+        drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+        ledDriver.setPixel(x, y, phase == 0 ? YELLOW : CYAN, brightness);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+      }
+      reverse = !reverse;
+    }
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void breakoutTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  int ballX = 5, ballY = 10, dx = 1, dy = -1;
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t pending[11], pixels[11] = {};
+    memcpy(pending, source, sizeof(pending));
+    if (phase == 0) memcpy(pixels, source, sizeof(pixels));
+    int remaining = 0;
+    for (int y = 0; y < 11; y++)
+      for (int x = 0; x < 11; x++)
+        if (bitRead(pending[y], 15 - x)) remaining++;
+
+    int targetX = -1, targetY = -1;
+    for (int step = 0; remaining > 0 && step < 4096; step++)
+    {
+      if (step < 240)
+      {
+        if (ballX + dx < 0 || ballX + dx > 10) dx = -dx;
+        if (ballY + dy < 0 || ballY + dy > 10) dy = -dy;
+        ballX += dx;
+        ballY += dy;
+      }
+      else
+      {
+        // Nach dem Spiellimit werden verbleibende Steine gezielt vom Schläger aus angespielt.
+        if (targetX < 0)
+        {
+          for (int y = 10; y >= 0 && targetX < 0; y--)
+            for (int x = 0; x < 11; x++)
+              if (bitRead(pending[y], 15 - x)) { targetX = x; targetY = y; break; }
+          dy = 1;
+        }
+        if (dy > 0 && ballY < 10) ballY++;
+        else if (dy > 0 && ballX != targetX) ballX += ballX < targetX ? 1 : -1;
+        else
+        {
+          dy = -1;
+          if (ballY > targetY) ballY--;
+        }
+      }
+      uint16_t mask = (uint16_t)1 << (15 - ballX);
+      if (pending[ballY] & mask)
+      {
+        pending[ballY] &= ~mask;
+        if (phase == 0) pixels[ballY] &= ~mask;
+        else pixels[ballY] |= mask;
+        remaining--;
+        if (step < 240) dy = -dy;
+        else if (ballX == targetX && ballY == targetY) targetX = -1;
+      }
+      int paddleX = constrain(ballX, 1, 9);
+      ledDriver.clear();
+      drawRetroBuffer(pixels, phase == 0 ? colorold : color, brightness);
+      for (int x = paddleX - 1; x <= paddleX + 1; x++)
+        ledDriver.setPixel(x, 10, BLUE, brightness);
+      ledDriver.setPixel(ballX, ballY, WHITE, brightness);
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 8));
+    }
+    if (remaining > 0) Serial.printf("Breakout transition: %d pixels remaining after step limit\n", remaining);
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void pulseTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  const uint8_t levels[] = {100, 55, 90, 45, 0, 45, 90, 55, 100};
+  for (uint8_t frame = 0; frame < sizeof(levels); frame++)
+  {
+    const uint16_t *source = frame < 5 ? screenBufferOld : screenBufferNew;
+    uint8_t frameColor = frame < 5 ? colorold : color;
+    uint8_t level = (uint16_t)brightness * levels[frame] / 100;
+    ledDriver.clear();
+    for (uint8_t y = 0; y <= 10; y++)
+      for (uint8_t x = 0; x <= 10; x++)
+        if (bitRead(source[y], 15 - x)) ledDriver.setPixel(x, y, frameColor, level);
+    showTransitionFrame(screenBufferNew, brightness, TRANSITION_SPEED);
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+}
+
+void fireworkTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  uint16_t remaining[11];
+  memcpy(remaining, screenBufferOld, sizeof(remaining));
+  const int8_t dx[] = {-1, 0, 1, -1, 1, -1, 0, 1};
+  const int8_t dy[] = {-1, -1, -1, 0, 0, 1, 1, 1};
+  uint8_t origins[4], sparkColors[4][8];
+  uint8_t count = 0;
+  for (int pos = 0; pos <= 121; pos++)
+  {
+    if (pos < 121 && bitRead(screenBufferOld[pos / 11], 15 - pos % 11))
+    {
+      origins[count] = pos;
+      remaining[pos / 11] &= ~((uint16_t)1 << (15 - pos % 11));
+      for (uint8_t i = 0; i < 8; i++) sparkColors[count][i] = random(1, COLOR_COUNT + 1);
+      count++;
+    }
+    if (count == 4 || (pos == 121 && count > 0))
+    {
+      for (int step = 1; step <= 3; step++)
+      {
+        ledDriver.clear();
+        for (uint8_t y = 0; y <= 10; y++)
+          for (uint8_t x = 0; x <= 10; x++)
+            if (bitRead(remaining[y], 15 - x)) ledDriver.setPixel(x, y, colorold, brightness);
+        for (uint8_t origin = 0; origin < count; origin++)
+          for (uint8_t spark = 0; spark < 8; spark++)
+          {
+            int x = origins[origin] % 11 + dx[spark] * step;
+            int y = origins[origin] / 11 + dy[spark] * step + step * step / 4;
+            if (x >= 0 && x <= 10 && y >= 0 && y <= 10)
+              ledDriver.setPixel(x, y, sparkColors[origin][spark], (uint16_t)brightness * (4 - step) / 4);
+          }
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+      }
+      count = 0;
+    }
+  }
+  for (uint8_t step = 0; step <= 8; step++)
+  {
+    ledDriver.clear();
+    for (uint8_t y = 0; y <= 10; y++)
+      for (uint8_t x = 0; x <= 10; x++)
+        if (bitRead(screenBufferNew[y], 15 - x))
+          ledDriver.setPixel(x, y, color, (uint16_t)brightness * step / 8);
+    showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 2));
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void radarTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  uint8_t sector[11][11];
+  for (int y = 0; y <= 10; y++)
+    for (int x = 0; x <= 10; x++)
+    {
+      float angle = atan2f((float)(x - 5), (float)(5 - y));
+      if (angle < 0) angle += 2.0f * PI;
+      sector[y][x] = (uint8_t)(angle * 32.0f / (2.0f * PI)) % 32;
+    }
+
+  for (uint8_t round = 0; round < 2; round++)
+    for (uint8_t sweep = 0; sweep < 32; sweep++)
+    {
+      ledDriver.clear();
+      for (uint8_t y = 0; y <= 10; y++)
+        for (uint8_t x = 0; x <= 10; x++)
+        {
+          bool swept = sector[y][x] <= sweep;
+          if (round == 0 && !swept && bitRead(screenBufferOld[y], 15 - x))
+            ledDriver.setPixel(x, y, colorold, brightness);
+          else if (round == 1 && swept && bitRead(screenBufferNew[y], 15 - x))
+            ledDriver.setPixel(x, y, color, brightness);
+
+          int trail = (sweep - sector[y][x] + 32) % 32;
+          if ((x == 5 && y == 5) || (trail <= 2 && trail <= sweep))
+            ledDriver.setPixel(x, y, GREEN, (uint16_t)brightness * (3 - ((x == 5 && y == 5) ? 0 : trail)) / 3);
+        }
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+    }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void tetrisTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  for (int phase = 0; phase < 2; phase++)
+    for (int step = 0; step <= 11; step++)
+    {
+      ledDriver.clear();
+      for (int y = 0; y <= 10; y++)
+        for (int x = 0; x <= 10; x++)
+        {
+          const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+          int destY = y + (phase == 0 ? step : 11 - step);
+          if (destY <= 10 && bitRead(source[y], 15 - x))
+            ledDriver.setPixel(x, destY, phase == 0 ? colorold : color, brightness);
+        }
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+    }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void hourglassTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  uint8_t oldPixels[121], newPixels[121];
+  uint8_t oldCount = 0, newCount = 0;
+  for (int y = 0; y <= 10; y++)
+    for (int x = 0; x <= 10; x++)
+      if (bitRead(screenBufferOld[y], 15 - x)) oldPixels[oldCount++] = y * 11 + x;
+  for (int y = 10; y >= 0; y--)
+    for (int x = 0; x <= 10; x++)
+      if (bitRead(screenBufferNew[y], 15 - x)) newPixels[newCount++] = y * 11 + x;
+
+  for (int step = 0; step <= 10; step++)
+  {
+    ledDriver.clear();
+    for (uint8_t i = 0; i < oldCount; i++)
+    {
+      int x = oldPixels[i] % 11, y = oldPixels[i] / 11;
+      int targetX = 3 + x * 4 / 10, targetY = y * 3 / 10;
+      ledDriver.setPixel(x + (targetX - x) * step / 10,
+                         y + (targetY - y) * step / 10, colorold, brightness);
+    }
+    showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+  }
+
+  uint16_t settled[11] = {};
+  for (int start = 0; start < newCount;)
+  {
+    int end = start;
+    while (end < newCount && end < start + 4 && newPixels[end] / 11 == newPixels[start] / 11) end++;
+    for (int step = 0; step < 3; step++)
+    {
+      int remaining = (int)oldCount * (newCount - (step == 2 ? end : start)) / newCount;
+      ledDriver.clear();
+      for (int i = 0; i < remaining; i++)
+      {
+        int x = oldPixels[i] % 11, y = oldPixels[i] / 11;
+        ledDriver.setPixel(3 + x * 4 / 10, y * 3 / 10, colorold, brightness);
+      }
+      for (int y = 0; y <= 10; y++)
+        for (int x = 0; x <= 10; x++)
+          if (bitRead(settled[y], 15 - x)) ledDriver.setPixel(x, y, color, brightness);
+      for (int i = start; i < end; i++)
+      {
+        int x = newPixels[i] % 11, y = newPixels[i] / 11;
+        if (step == 0) ledDriver.setPixel(5, 5, color, brightness);
+        else if (step == 1) ledDriver.setPixel(5 + (x - 5) / 2, 8, color, brightness);
+        else ledDriver.setPixel(x, y, color, brightness);
+      }
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 2));
+    }
+    for (int i = start; i < end; i++)
+      settled[newPixels[i] / 11] |= (uint16_t)1 << (15 - newPixels[i] % 11);
+    start = end;
+  }
+  if (newCount == 0)
+  {
+    ledDriver.clear();
+    showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 2));
+  }
+  writeScreenBuffer(screenBufferNew, color, brightness);
+  colorold = color;
+}
+
+void disintegrateTransition(uint16_t screenBufferOld[], uint16_t screenBufferNew[], uint8_t color, uint8_t brightness)
+{
+  uint8_t order[121];
+  for (uint8_t phase = 0; phase < 2; phase++)
+  {
+    uint8_t count = 0;
+    const uint16_t *source = phase == 0 ? screenBufferOld : screenBufferNew;
+    uint16_t changed[11] = {};
+    for (int y = 0; y <= 10; y++)
+      for (int x = 0; x <= 10; x++)
+        if (bitRead(source[y], 15 - x)) order[count++] = y * 11 + x;
+    for (int i = count - 1; i > 0; i--)
+    {
+      int j = random(i + 1);
+      uint8_t tmp = order[i];
+      order[i] = order[j];
+      order[j] = tmp;
+    }
+    for (int start = 0; start < count; start += 6)
+    {
+      int end = min(start + 6, (int)count);
+      for (uint8_t step = 0; step < 4; step++)
+      {
+        const uint8_t glowColors[] = {WHITE, YELLOW, ORANGE, RED};
+        ledDriver.clear();
+        for (uint8_t y = 0; y <= 10; y++)
+          for (uint8_t x = 0; x <= 10; x++)
+          {
+            bool done = bitRead(changed[y], 15 - x);
+            if (bitRead(source[y], 15 - x) && (phase == 0 ? !done : done))
+              ledDriver.setPixel(x, y, phase == 0 ? colorold : color, brightness);
+          }
+        for (int i = start; i < end; i++)
+          ledDriver.setPixel(order[i] % 11, order[i] / 11,
+                             phase == 0 ? glowColors[step] : color,
+                             (uint16_t)brightness * (phase == 0 ? 4 - step : step + 1) / 4);
+        showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+      }
+      for (int i = start; i < end; i++)
+        changed[order[i] / 11] |= (uint16_t)1 << (15 - order[i] % 11);
+    }
+    if (phase == 0)
+    {
+      ledDriver.clear();
+      showTransitionFrame(screenBufferNew, brightness, max(5, TRANSITION_SPEED / 3));
+    }
+  }
   writeScreenBuffer(screenBufferNew, color, brightness);
   colorold = color;
 }
@@ -5170,6 +5820,7 @@ void setupWebServer()
   webServer.on(F("/PlayAudio"), PlayAudio);
 #endif
   webServer.on(F("/BackgroundColor"), BackgroundColor);
+  webServer.on(F("/TransitionTest"), TransitionTest);
   webServer.on(F("/reboot"), handleReboot);
   webServer.on(F("/wifireset"), handleWiFiReset);
   webServer.on(F("/mp3reset"), handleMP3Reset);
@@ -6016,6 +6667,20 @@ void debugClock()
   else if (akt_transition == TRANSITION_QUADRATE)      message += F(LANG_TRANSITION_16);
   else if (akt_transition == TRANSITION_KREISE)        message += F(LANG_TRANSITION_17);
   else if (akt_transition == TRANSITION_SNAKE)         message += F(LANG_TRANSITION_18);
+  else if (akt_transition == TRANSITION_PULSE)         message += F(LANG_TRANSITION_19);
+  else if (akt_transition == TRANSITION_FIREWORK)      message += F(LANG_TRANSITION_20);
+  else if (akt_transition == TRANSITION_RADAR)         message += F(LANG_TRANSITION_21);
+  else if (akt_transition == TRANSITION_TETRIS)        message += F(LANG_TRANSITION_22);
+  else if (akt_transition == TRANSITION_HOURGLASS)     message += F(LANG_TRANSITION_23);
+  else if (akt_transition == TRANSITION_DISINTEGRATE)  message += F(LANG_TRANSITION_24);
+  else if (akt_transition == TRANSITION_MAGIC_CARPET)   message += F(LANG_TRANSITION_25);
+  else if (akt_transition == TRANSITION_SPACE_INVADERS) message += F(LANG_TRANSITION_26);
+  else if (akt_transition == TRANSITION_PACMAN)         message += F(LANG_TRANSITION_27);
+  else if (akt_transition == TRANSITION_BREAKOUT)      message += F(LANG_TRANSITION_28);
+  else if (akt_transition == TRANSITION_CENTIPEDE)     message += F(LANG_TRANSITION_29);
+  else if (akt_transition == TRANSITION_FROGGER)       message += F(LANG_TRANSITION_30);
+  else if (akt_transition == TRANSITION_PONG)          message += F(LANG_TRANSITION_31);
+  else if (akt_transition == TRANSITION_QBERT)         message += F(LANG_TRANSITION_32);
   else
     message += F("unbekannt");
   message += F(" </small></li>\n");
@@ -6930,7 +7595,7 @@ void handleButtonSettings()
   message += F("<tr><td>"
                LANG_TRANSITIONS
                ":</td><td>"
-               "<select name=\"tr\">"
+               "<select name=\"tr\" id=\"tr\">"
                "<optgroup label=\""
                LANG_SINGLE
                ":\">"
@@ -7029,23 +7694,66 @@ void handleButtonSettings()
   message += F(">"
                LANG_TRANSITION_18
                "</option>"
+               "<option value=\"19\"");
+  if (settings.mySettings.transition == TRANSITION_PULSE) message += F(" selected");
+  message += F(">" LANG_TRANSITION_19 "</option>"
+               "<option value=\"20\"");
+  if (settings.mySettings.transition == TRANSITION_FIREWORK) message += F(" selected");
+  message += F(">" LANG_TRANSITION_20 "</option>"
+               "<option value=\"21\"");
+  if (settings.mySettings.transition == TRANSITION_RADAR) message += F(" selected");
+  message += F(">" LANG_TRANSITION_21 "</option>"
+               "<option value=\"22\"");
+  if (settings.mySettings.transition == TRANSITION_TETRIS) message += F(" selected");
+  message += F(">" LANG_TRANSITION_22 "</option>"
+               "<option value=\"23\"");
+  if (settings.mySettings.transition == TRANSITION_HOURGLASS) message += F(" selected");
+  message += F(">" LANG_TRANSITION_23 "</option>"
+               "<option value=\"24\"");
+  if (settings.mySettings.transition == TRANSITION_DISINTEGRATE) message += F(" selected");
+  message += F(">" LANG_TRANSITION_24 "</option>"
+               "<option value=\"25\"");
+  if (settings.mySettings.transition == TRANSITION_MAGIC_CARPET) message += F(" selected");
+  message += F(">" LANG_TRANSITION_25 "</option>"
+               "<option value=\"26\"");
+  if (settings.mySettings.transition == TRANSITION_SPACE_INVADERS) message += F(" selected");
+  message += F(">" LANG_TRANSITION_26 "</option>"
+               "<option value=\"27\"");
+  if (settings.mySettings.transition == TRANSITION_PACMAN) message += F(" selected");
+  message += F(">" LANG_TRANSITION_27 "</option>"
+               "<option value=\"28\"");
+  if (settings.mySettings.transition == TRANSITION_BREAKOUT) message += F(" selected");
+  message += F(">" LANG_TRANSITION_28 "</option>"
+               "<option value=\"29\"");
+  if (settings.mySettings.transition == TRANSITION_CENTIPEDE) message += F(" selected");
+  message += F(">" LANG_TRANSITION_29 "</option>"
+               "<option value=\"30\"");
+  if (settings.mySettings.transition == TRANSITION_FROGGER) message += F(" selected");
+  message += F(">" LANG_TRANSITION_30 "</option>"
+               "<option value=\"31\"");
+  if (settings.mySettings.transition == TRANSITION_PONG) message += F(" selected");
+  message += F(">" LANG_TRANSITION_31 "</option>"
+               "<option value=\"32\"");
+  if (settings.mySettings.transition == TRANSITION_QBERT) message += F(" selected");
+  message += F(">" LANG_TRANSITION_32 "</option>"
                "</optgroup>"
                "<optgroup label=\""
                LANG_ALL
                ":\">"
-               "<option value=\"20\"");
-  if (settings.mySettings.transition == 20) message += F(" selected");
+               "<option value=\"34\"");
+  if (settings.mySettings.transition == TRANSITION_ALLE_NACHEINANDER) message += F(" selected");
   message += F(">"
                LANG_ONE_AFTER_ANOTHER
                "</option>"
-               "<option value=\"21\"");
-  if (settings.mySettings.transition == 21) message += F(" selected");
+               "<option value=\"35\"");
+  if (settings.mySettings.transition == TRANSITION_RANDOM) message += F(" selected");
   message += F(">"
                LANG_RANDOM
                "</option>"
                "</optgroup>"
 
                "</select>"
+               "<input style=\"background-color:#353746; margin:3px; font-size:14px; border-radius:7px;\" title=\"Transition testen\" id=\"trtest\" type=\"button\" value=\"&#9654;\">"
                "</td></tr>\n");
 #endif
 
@@ -7180,6 +7888,9 @@ void handleButtonSettings()
   delay(0);
   message += F("<script>\n"
                "var urlBase = \"/\";\n");
+  message += F("$(\"#trtest\").click(function(){"
+               "$.post(urlBase + \"TransitionTest?tr=\" + $(\"#tr\").val());"
+               "});\n");
 // Alarm1
   message += F("$(\"#a1on\").click(function(){"
                "$(\"#alarm1\").show();"
@@ -7512,9 +8223,23 @@ void handleCommitSettings()
       case 16: settings.mySettings.transition = TRANSITION_QUADRATE;   break;
       case 17: settings.mySettings.transition = TRANSITION_KREISE;   break;
       case 18: settings.mySettings.transition = TRANSITION_SNAKE;   break;
+      case 19: settings.mySettings.transition = TRANSITION_PULSE; break;
+      case 20: settings.mySettings.transition = TRANSITION_FIREWORK; break;
+      case 21: settings.mySettings.transition = TRANSITION_RADAR; break;
+      case 22: settings.mySettings.transition = TRANSITION_TETRIS; break;
+      case 23: settings.mySettings.transition = TRANSITION_HOURGLASS; break;
+      case 24: settings.mySettings.transition = TRANSITION_DISINTEGRATE; break;
+      case 25: settings.mySettings.transition = TRANSITION_MAGIC_CARPET; break;
+      case 26: settings.mySettings.transition = TRANSITION_SPACE_INVADERS; break;
+      case 27: settings.mySettings.transition = TRANSITION_PACMAN; break;
+      case 28: settings.mySettings.transition = TRANSITION_BREAKOUT; break;
+      case 29: settings.mySettings.transition = TRANSITION_CENTIPEDE; break;
+      case 30: settings.mySettings.transition = TRANSITION_FROGGER; break;
+      case 31: settings.mySettings.transition = TRANSITION_PONG; break;
+      case 32: settings.mySettings.transition = TRANSITION_QBERT; break;
 
-      case 20: settings.mySettings.transition = TRANSITION_ALLE_NACHEINANDER;   break;
-      case 21: settings.mySettings.transition = TRANSITION_RANDOM;   break;
+      case 34: settings.mySettings.transition = TRANSITION_ALLE_NACHEINANDER; break;
+      case 35: settings.mySettings.transition = TRANSITION_RANDOM; break;
 
     }
   }
@@ -7660,6 +8385,14 @@ void handleMP3Reset()
 #else
   webServer.send(501, TEXT_PLAIN, F("MP3 Player is unavailable"));
 #endif
+}
+
+void TransitionTest()
+{
+  webServer.send(200, TEXT_PLAIN, F("OK"));
+  uint8_t testTr = webServer.arg("tr").toInt();
+  if (testTr >= TRANSITION_MAX) testTr = random(TRANSITION_NORMAL + 1, TRANSITION_MAX);
+  pendingTransitionTest = testTr;
 }
 
 void BackgroundColor()
