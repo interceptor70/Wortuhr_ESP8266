@@ -6444,9 +6444,9 @@ void debugClock()
   message += String(FIRMWARE_VERSION);
   message += F("</b></big>\n");
 #if defined(FRONTCOVER_DE_DE) || defined(FRONTCOVER_DE_SW) || defined(FRONTCOVER_DE_BA) || defined(FRONTCOVER_DE_SA) || defined(FRONTCOVER_D3) || defined(FRONTCOVER_DE_MKF_DE) || defined(FRONTCOVER_DE_MKF_SW) || defined(FRONTCOVER_DE_MKF_BA) || defined(FRONTCOVER_DE_MKF_SA) || defined(FRONTCOVER_CH) || defined(FRONTCOVER_CH_AG) || defined(FRONTCOVER_CH_AL)
-  message += F("<a href=\"https://github.com/manfred-hofmann/Wortuhr_ESP8266/blob/main/Bedienungsanleitung_Wortuhr_mp3_20221222.pdf\" target=\"_blank\" style=\"font-size:30px;\">&#128214;</a>\n");
+  message += F("<a href=\"https://github.com/interceptor70/Wortuhr_ESP8266/blob/main/Bedienungsanleitung_Wortuhr_mp3_20221222.pdf\" target=\"_blank\" style=\"font-size:30px;\">&#128214;</a>\n");
 #else
-  message += F("<a href=\"https://github.com/manfred-hofmann/Wortuhr_ESP8266/blob/main/Manual_Wordclock_mp3_20221222.pdf\" target=\"_blank\" style=\"font-size:30px;\">&#128214;</a>\n");
+  message += F("<a href=\"https://github.com/interceptor70/Wortuhr_ESP8266/blob/main/Manual_Wordclock_mp3_20221222.pdf\" target=\"_blank\" style=\"font-size:30px;\">&#128214;</a>\n");
 #endif
   message += F("<ul>\n"
                // ######################### WIFI/NETZWERK ##################
